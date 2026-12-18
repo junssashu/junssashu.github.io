@@ -1,0 +1,23 @@
+{
+  "name": "Sasha Junior Tsamo — Backend & AI Developer",
+  "short_name": "Sasha Tsamo",
+  "description": "Portfolio of Sasha Junior Tsamo (Juns Sashu), Backend & AI Developer in Yaoundé, Cameroon.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en",
+  "background_color": "#0A0A0F",
+  "theme_color": "#5753FF",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
