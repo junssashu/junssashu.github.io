@@ -781,22 +781,61 @@
   .skill-card .tags{ display:flex; flex-wrap:wrap; gap:7px; }
 
   /* =====================================================================
-     DEMOS — projects a visitor can open. Two pictures, the facts, a button.
-     An entry is only listed once its demo address works.
+     DEMOS — a wall of tiles, all closed (native <details>). Opening one gives it
+     the full width; the others close up around it. One is open at a time.
      ===================================================================== */
-  .demo{
-    display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:44px; align-items:center;
-    margin-top:28px; padding:28px;
-    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
+  .demo-wall{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-flow:dense; gap:18px; margin-top:40px; }
+  .demo{ min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); overflow:hidden; transition:border-color .25s var(--smooth); }
+  .demo > summary{ list-style:none; cursor:pointer; height:100%; padding-bottom:18px; -webkit-tap-highlight-color:transparent; }
+  .demo > summary::-webkit-details-marker{ display:none; }
+  .demo > summary:focus-visible{ outline-offset:-4px; border-radius:var(--radius-l); }
+  /* the ring goes around the whole tile, where its picture cannot cover it */
+  @supports selector(:has(*)){
+    .demo > summary:focus-visible{ outline:none; }
+    .demo:has(> summary:focus-visible){ outline:3px solid var(--accent-text); outline-offset:3px; }
   }
-  .section-lede + .demo{ margin-top:44px; }
+  .demo > summary > :not(.demo-cover){ margin-inline:18px; }
+  .demo h3{ margin-top:14px; font-size:17px; font-weight:600; letter-spacing:-0.01em; line-height:1.3; overflow-wrap:break-word; }
+  .demo-hook{ display:block; margin-top:4px; font-size:14px; line-height:1.45; color:var(--ink-soft); text-wrap:pretty; overflow-wrap:break-word; }
+  .demo-close{ display:none; font-size:15px; font-weight:600; color:var(--accent-text); }
+  .demo-badge{ display:inline-block; padding:4px 11px; border-radius:var(--radius-s); background:var(--accent-dim); color:var(--accent-ink); font-size:13px; font-weight:600; }
+  .demo-cover{ position:relative; display:block; aspect-ratio:16/10; overflow:hidden; background:var(--accent-soft); border-bottom:1px solid var(--border); }
+  .demo-cover img, .demo-cover video{ display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+  .demo-cover video{ position:absolute; inset:0; opacity:0; transition:opacity .25s var(--smooth); }
+  .demo-cover video.on{ opacity:1; }
+  .demo-cover-phone img, .demo-cover-phone video{ width:48%; height:auto; aspect-ratio:4/5; margin:14px auto 0; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
+  .demo-time{ position:absolute; z-index:1; right:10px; bottom:10px; display:flex; align-items:center; gap:7px; padding:4px 9px; border-radius:var(--radius-s); background:rgba(10,10,15,.84); color:#fff; font:500 12px/1.4 var(--font-mono); }
+  .demo-time::before{ content:""; width:8px; height:9px; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%); }
+  @media (hover:hover){ .demo:not([open]):hover{ border-color:var(--accent-text); } .demo:not([open]):hover h3{ color:var(--accent-text); } }
+
+  /* the first tile is the one visitors can try: two columns wide */
+  .demo:first-child{ grid-column:span 2; }
+  .demo:first-child:not([open]) > summary{ display:grid; grid-template:1fr auto auto auto 1fr / minmax(0,1.08fr) minmax(0,1fr); padding:0; }
+  .demo:first-child:not([open]) .demo-cover{ grid-area:1 / 1 / -1 / 2; aspect-ratio:auto; min-height:100%; border-bottom:0; border-right:1px solid var(--border); }
+  .demo:first-child:not([open]) .demo-cover img{ position:absolute; inset:0; }
+  .demo:first-child:not([open]) .demo-badge{ grid-area:2 / 2; justify-self:start; }
+  .demo:first-child:not([open]) h3{ grid-area:3 / 2; font-size:26px; font-weight:700; }
+  .demo:first-child:not([open]) .demo-hook{ grid-area:4 / 2; font-size:16px; }
+
+  .demo[open]{ grid-column:1 / -1; }
+  .demo[open] > summary{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 20px; height:auto; min-height:72px; padding:16px 28px; border-bottom:1px solid var(--border); }
+  .demo[open] > summary > *{ margin:0; }
+  .demo[open] .demo-cover, .demo[open] .demo-badge, .demo[open] .demo-hook{ display:none; }
+  .demo[open] h3{ font-size:26px; font-weight:700; letter-spacing:-0.02em; line-height:1.2; }
+  .demo[open] .demo-close{ display:block; }
+  .demo-body{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:44px; align-items:start; padding:28px; }
+  .demo-body:has(.demo-video-phone){ grid-template-columns:260px minmax(0,60ch); }
+  .demo-body:has(.demo-media-two){ grid-template-columns:minmax(0,1fr); gap:28px; }
+  @media (prefers-reduced-motion:no-preference){ .demo[open] .demo-body{ animation:demo-in .3s var(--smooth); } }
+  @keyframes demo-in{ from{ opacity:0; transform:translateY(8px); } }
+
   .demo-media{ display:grid; gap:20px; }
   .demo-kind{ font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--accent-text); }
-  .demo h3{ margin-top:8px; font-size:28px; font-weight:700; letter-spacing:-0.02em; line-height:1.15; }
   .demo-text > p{ margin-top:12px; font-size:16px; }
   .demo dl{ margin:20px 0 0; display:grid; gap:12px; font-size:15px; line-height:1.55; }
   .demo dt{ font-weight:600; color:var(--ink); }
   .demo dd{ margin:0; color:var(--ink-soft); }
+  .demo dd a{ color:var(--accent-text); text-decoration:underline; }
   .demo-text > p, .demo dd{ text-wrap:pretty; }
   .demo-fig{ margin:0; }
   .demo-fig video{ display:block; width:100%; height:auto; background:#131318; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
@@ -806,24 +845,35 @@
   .demo-stills a{ display:block; border-radius:var(--radius-m); }
   .demo-stills img{ display:block; width:100%; height:auto; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
   .demo-stills a:hover img{ border-color:var(--accent-text); }
-  .demo:has(.demo-media-two){ grid-template-columns:minmax(0,1fr); gap:28px; }
   @media (min-width:901px){
     .demo-media-two{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
     .demo-media-two:has(.demo-video-phone){ grid-template-columns:minmax(0,1fr) 260px; }
     .demo-media-two + .demo-text dl{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:44px; }
   }
-  .demo-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:28px; }
-  .demo-small{ grid-template-columns:minmax(0,1fr); gap:20px; align-content:start; margin-top:0; padding:20px; }
-  .demo-small h3{ font-size:22px; }
-  .demo dd a{ color:var(--accent-text); text-decoration:underline; }
-  @media (min-width:1101px){ .demo-small:has(.demo-video-phone){ grid-template-columns:210px minmax(0,1fr); gap:24px; } }
-  @media (max-width:900px){ .demo-grid{ grid-template-columns:minmax(0,1fr); gap:20px; } .demo-small{ padding:16px; } }
   .demo-go{ display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
   .demo-go .btn-open, .demo-go .btn:hover{ border-color:var(--accent-text); color:var(--accent-text); }
+  @media (max-width:1000px){ .demo-wall{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
   @media (max-width:860px){
-    .demo{ grid-template-columns:minmax(0,1fr); gap:24px; padding:16px; }
-    .demo h3{ font-size:24px; }
+    .demo-body, .demo-body:has(.demo-video-phone){ grid-template-columns:minmax(0,1fr); gap:24px; padding:16px; }
+    .demo[open] > summary{ min-height:60px; padding:12px 16px; }
+    .demo[open] h3{ font-size:22px; }
     .demo-go .btn{ width:100%; justify-content:center; }
+  }
+  @media (max-width:700px){
+    .demo-wall{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:32px; }
+    .demo > summary{ padding-bottom:14px; }
+    .demo > summary > :not(.demo-cover){ margin-inline:12px; }
+    .demo h3{ margin-top:10px; font-size:15px; }
+    .demo-hook, .demo:first-child:not([open]) .demo-hook{ font-size:13.5px; }
+    .demo:first-child:not([open]) h3{ font-size:20px; }
+    .demo:first-child:not([open]) > summary{ min-height:clamp(150px,40vw,250px); }
+    .demo-time{ right:6px; bottom:6px; padding:3px 7px; }
+  }
+  /* small phones: two columns, or one when the visitor's text is much larger */
+  @media (max-width:430px){
+    .demo-wall{ grid-template-columns:repeat(auto-fill,minmax(min(100%,8em),1fr)); }
+    .demo:first-child{ grid-column:1 / -1; }
+    .demo:first-child:not([open]) > summary{ grid-template-columns:minmax(0,1.08fr) minmax(min(100%,5em + 24px),1fr); }
   }
 
   /* =====================================================================
@@ -1405,9 +1455,18 @@
     <div class="wrap">
       <div class="eyebrow">Demos <span class="rule"></span></div>
       <h2 class="section-title" id="demosTitle" data-words><span class="w"><span>See</span></span> <span class="w"><span>them</span></span> <span class="w"><span>for</span></span> <span class="w"><span>yourself.</span></span></h2>
-      <p class="section-lede reveal">Short recordings of each project in use. CRAVIES is also open to try, no account needed. Each one says what I did and who else worked on it.</p>
+      <p class="section-lede reveal">Pick a project to watch it in use. CRAVIES is also open to try, no account needed. Each one says what I did and who else worked on it.</p>
       <!-- demos:start -->
-      <article class="demo reveal" id="demo-cravies">
+      <div class="demo-wall reveal">
+        <details class="demo" name="demo" id="demo-cravies">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/cravies-tile.webp" width="720" height="608" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:31</span></span>
+          <span class="demo-badge">Open to try</span>
+            <h3>CRAVIES</h3>
+            <span class="demo-hook">An online cereal shop. Fill a box and check out.</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig">
             <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/cravies.webp" aria-label="Building a bundle and checking out">
@@ -1421,7 +1480,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Live demo · interview exercise</div>
-          <h3>CRAVIES</h3>
           <p>An online cereal shop. You choose a pack, fill it with flavours and go through checkout.</p>
           <dl>
             <div><dt>My part</dt><dd>All the code. The design was supplied.</dd></div>
@@ -1432,8 +1490,16 @@
             <a class="btn btn-ghost btn-open" href="demos/cravies/" target="_blank" rel="noopener" aria-label="Open the demo: CRAVIES"><span class="btn-inner">Open the demo <span class="arr">&rarr;</span></span></a>
           </div>
         </div>
-      </article>
-      <article class="demo reveal" id="demo-campus-monde">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-campus-monde">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/campus-monde-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">1:20</span></span>
+            <h3>Campus Monde</h3>
+            <span class="demo-hook">Study-abroad contracts, signed on a phone</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media demo-media-two">
           <figure class="demo-fig">
             <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/campus-monde-admin.webp" aria-label="The console: preparing and sending the contract">
@@ -1455,7 +1521,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · JB WEB</div>
-          <h3>Campus Monde</h3>
           <p>Staff prepare a study-abroad contract in the console. The client reads it and signs it in the phone app.</p>
           <dl>
             <div><dt>My part</dt><dd>All the code: the server, the console and the phone app.</dd></div>
@@ -1463,8 +1528,16 @@
             <div><dt>Built with</dt><dd>NestJS, PostgreSQL, Next.js, Flutter</dd></div>
           </dl>
         </div>
-      </article>
-      <article class="demo reveal" id="demo-support-console">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-support-console">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/support-console-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:39</span></span>
+            <h3>Betting support console</h3>
+            <span class="demo-hook">Solving a missing deposit, live</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig">
             <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/roisbet-support.webp" aria-label="Solving a deposit problem">
@@ -1478,7 +1551,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · Corextreme (formerly AGD)</div>
-          <h3>Betting support console</h3>
           <p>A player says a deposit is missing. The agent answers live, credits the wallet and closes the case.</p>
           <dl>
             <div><dt>My part</dt><dd>Most of the code: 43 of 49 commits.</dd></div>
@@ -1487,8 +1559,16 @@
             <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Socket.IO</dd></div>
           </dl>
         </div>
-      </article>
-      <article class="demo reveal" id="demo-batipilot">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-batipilot">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/batipilot-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:31</span></span>
+            <h3>BatiPilot</h3>
+            <span class="demo-hook">Every building site on one page</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig">
             <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/batipilot.webp" aria-label="Approving an order before the cement runs out">
@@ -1502,7 +1582,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · JB WEB</div>
-          <h3>BatiPilot</h3>
           <p>A manager sees every construction site on one page and settles what is blocking them.</p>
           <dl>
             <div><dt>My part</dt><dd>All the code.</dd></div>
@@ -1510,8 +1589,16 @@
             <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
           </dl>
         </div>
-      </article>
-      <article class="demo reveal" id="demo-genius-w">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-genius-w">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/genius-w-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">1:13</span></span>
+            <h3>GENIUS.W</h3>
+            <span class="demo-hook">A couture house, in French and English</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media demo-media-two">
           <figure class="demo-fig">
             <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/genius-w.webp" aria-label="The public site">
@@ -1534,7 +1621,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · client site</div>
-          <h3>GENIUS.W</h3>
           <p>A French and English site for a couture house in Yaoundé, with light and dark themes.</p>
           <dl>
             <div><dt>My part</dt><dd>The public site.</dd></div>
@@ -1543,9 +1629,16 @@
             <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
           </dl>
         </div>
-      </article>
-      <div class="demo-grid">
-      <article class="demo demo-small reveal" id="demo-agriconnect">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-agriconnect">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/agriconnect-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:36</span></span>
+            <h3>AgriConnect Sénégal</h3>
+            <span class="demo-hook">Farmers selling straight to buyers</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig demo-video-phone">
             <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/agriconnect.webp" aria-label="Buying as a customer, filmed in a browser">
@@ -1558,7 +1651,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · JB WEB · prototype</div>
-          <h3>AgriConnect Sénégal</h3>
           <p>Farmers sell straight to buyers. You browse nearby farms, fill a cart and check out with mobile money.</p>
           <dl>
             <div><dt>My part</dt><dd>The phone app.</dd></div>
@@ -1567,8 +1659,16 @@
             <div><dt>Photos</dt><dd>From Unsplash.</dd></div>
           </dl>
         </div>
-      </article>
-      <article class="demo demo-small reveal" id="demo-carshub">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-carshub">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/carshub-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:35</span></span>
+            <h3>CarsHub</h3>
+            <span class="demo-hook">Renting a car in Côte d’Ivoire</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig demo-video-phone">
             <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/carshub.webp" aria-label="Booking a car, filmed in a browser">
@@ -1581,7 +1681,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · JB WEB</div>
-          <h3>CarsHub</h3>
           <p>A car rental app for Côte d’Ivoire. You pick a car, choose the dates, see the total and book.</p>
           <dl>
             <div><dt>My part</dt><dd>All the code.</dd></div>
@@ -1590,8 +1689,16 @@
             <div><dt>Photos</dt><dd>Alexander Migl, Alexander-93 and Dinkun Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, number plates blurred. Others are public domain or CC0. All from Wikimedia Commons.</dd></div>
           </dl>
         </div>
-      </article>
-      <article class="demo demo-small reveal" id="demo-house-manager">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-house-manager">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/house-manager-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:37</span></span>
+            <h3>House Manager</h3>
+            <span class="demo-hook">From new tenant to paid rent</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig demo-video-phone">
             <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/house-manager.webp" aria-label="From tenant to paid rent, filmed in a browser">
@@ -1604,7 +1711,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · JB WEB · prototype</div>
-          <h3>House Manager</h3>
           <p>A landlord finds a tenant, opens the rent bill and marks it as paid.</p>
           <dl>
             <div><dt>My part</dt><dd>All the code.</dd></div>
@@ -1612,8 +1718,16 @@
             <div><dt>Built with</dt><dd>Flutter, Riverpod, SQLite</dd></div>
           </dl>
         </div>
-      </article>
-      <article class="demo demo-small reveal" id="demo-zamin">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-zamin">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/zamin-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:40</span></span>
+            <h3>Zamin</h3>
+            <span class="demo-hook">Flights paid in instalments</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig demo-video-phone">
             <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/zamin.webp" aria-label="From search to instalments, at phone size">
@@ -1626,7 +1740,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · client project</div>
-          <h3>Zamin</h3>
           <p>A flight booking app where you pay half now and the rest over 3 to 12 months.</p>
           <dl>
             <div><dt>My part</dt><dd>Product and design decisions, and part of the reviews and merges. The code was written with AI tools.</dd></div>
@@ -1634,8 +1747,16 @@
             <div><dt>Built with</dt><dd>React, TypeScript, Supabase</dd></div>
           </dl>
         </div>
-      </article>
-      <article class="demo demo-small reveal" id="demo-gotit">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-gotit">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/gotit-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:33</span></span>
+            <h3>Message encryption package</h3>
+            <span class="demo-hook">A message encrypted, then opened again</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig">
             <video controls playsinline muted preload="none" width="540" height="520" poster="assets/demos/gotit.webp" aria-label="Encrypting, then decrypting, filmed in a browser">
@@ -1648,7 +1769,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · GoTiT (Total Supply Corp)</div>
-          <h3>Message encryption package</h3>
           <p>A Flutter package that encrypts a message and turns it back into the original. This is its example app.</p>
           <dl>
             <div><dt>My part</dt><dd>All the package’s code.</dd></div>
@@ -1656,8 +1776,16 @@
             <div><dt>Built with</dt><dd>Flutter, Dart, AES-GCM</dd></div>
           </dl>
         </div>
-      </article>
-      <article class="demo demo-small reveal" id="demo-bibliotheques">
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-bibliotheques">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/bibliotheques-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:38</span></span>
+            <h3>Bibliothèques Solidaires</h3>
+            <span class="demo-hook">Giving books to libraries</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig">
             <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/bibliotheques.webp" aria-label="Donating books, then the manager’s list">
@@ -1670,7 +1798,6 @@
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · JB WEB</div>
-          <h3>Bibliothèques Solidaires</h3>
           <p>A charity site that collects books for libraries. A donor offers books in four steps, and the manager finds the donation in the list.</p>
           <dl>
             <div><dt>My part</dt><dd>All the code.</dd></div>
@@ -1679,7 +1806,8 @@
             <div><dt>Photos</dt><dd>Jonas Muth, CC0, from Wikimedia Commons.</dd></div>
           </dl>
         </div>
-      </article>
+          </div>
+        </details>
       </div>
       <!-- demos:end -->
     </div>
@@ -3178,7 +3306,7 @@
 
     /* the accordions change page height when opened — remeasure so every
        element below them keeps animating against its true position */
-    document.querySelectorAll('details.irow').forEach(function(d){
+    document.querySelectorAll('details.irow, details.demo').forEach(function(d){
       d.addEventListener('toggle', function(){
         measure(); wake();
         setTimeout(function(){ measure(); wake(); }, 420);
@@ -3256,6 +3384,54 @@
       if (t && t.mode === 'disabled') t.mode = 'showing';
     }, { once:true });
   });
+
+  /* ---- demo tiles: the video starts when a visitor opens a tile and stops when it closes;
+     under a mouse, a closed tile plays its video without controls until the mouse leaves ---- */
+  (function(){
+    var PREVIEW_DELAY = 180;
+    var tiles = document.querySelectorAll('#demos details.demo');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var saveData = navigator.connection && navigator.connection.saveData;
+    function start(v){ var p = v.play(); if (p) p.catch(function(){}); }
+    function openFromAddress(){
+      var d = /^#demo-[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+      if (d) d.open = true;
+    }
+    tiles.forEach(function(d){
+      var video = d.querySelector('video'), cover = d.querySelector('.demo-cover'), summary = d.querySelector('summary');
+      var timer = 0, preview = null;
+      function stopPreview(){ clearTimeout(timer); if (preview){ preview.remove(); preview = null; } }
+      summary.addEventListener('mouseenter', function(){
+        if (d.open || calm.matches || saveData || !mouse.matches) return;
+        timer = setTimeout(function(){
+          var v = preview = document.createElement('video');
+          v.muted = v.loop = v.playsInline = true;
+          v.setAttribute('aria-hidden', 'true');
+          v.src = video.querySelector('source').src;
+          v.addEventListener('playing', function(){ v.classList.add('on'); });
+          cover.appendChild(v);
+          start(v);
+        }, PREVIEW_DELAY);
+      });
+      summary.addEventListener('mouseleave', stopPreview);
+      d.addEventListener('toggle', function(){
+        stopPreview();
+        if (!d.open){
+          d.querySelectorAll('video').forEach(function(v){ v.pause(); });
+          if (!document.querySelector('#demos details.demo[open]')) d.scrollIntoView({ block:'nearest' });
+          return;
+        }
+        if (!('name' in d)) tiles.forEach(function(o){ if (o !== d) o.open = false; });
+        d.scrollIntoView({ block:'start', behavior: calm.matches ? 'auto' : 'smooth' });
+        if (!calm.matches && !saveData) start(video);
+      });
+    });
+    window.addEventListener('hashchange', openFromAddress);
+    /* the page still moves while it loads: open the linked project once it is still */
+    if (document.readyState === 'complete') openFromAddress();
+    else window.addEventListener('load', openFromAddress);
+  })();
 
   /* ---- footer copyright year ---- */
   var copyrightYear = document.getElementById('copyrightYear');
