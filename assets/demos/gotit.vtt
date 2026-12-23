@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.044 --> 00:00:03.663
+Type a message
+
+00:00:03.713 --> 00:00:07.225
+Encrypt it: the encrypted text appears below
+
+00:00:07.275 --> 00:00:10.986
+Encrypt the same message again: the result is different
+
+00:00:11.036 --> 00:00:13.298
+Open the Decrypt tab
+
+00:00:13.348 --> 00:00:17.052
+Decrypt it: the original message is back
+
+00:00:17.102 --> 00:00:24.996
+Try another message
+
+00:00:25.046 --> 00:00:30.651
+It comes back too
+

@@ -258,6 +258,7 @@
     --accent:#5753FF;
     --accent-dim:#2B28E4;
     --accent-ink:#FFFFFF;
+    --accent-text:#A5A3FF;
     --accent-soft:rgba(87,83,255,0.14);
     --accent-soft-2:rgba(87,83,255,0.28);
     --border:rgba(255,255,255,0.09);
@@ -274,7 +275,7 @@
     :root:not([data-theme="dark"]){
       --bg:#F5F5FB; --surface:#FFFFFF; --surface-2:#ECECFA;
       --ink:#131318; --ink-soft:#5E5E70; --ink-faint:#9C9CAE;
-      --accent:#2B28E4; --accent-dim:#2B28E4; --accent-ink:#FFFFFF;
+      --accent:#2B28E4; --accent-dim:#2B28E4; --accent-ink:#FFFFFF; --accent-text:#2B28E4;
       --accent-soft:rgba(43,40,228,0.08); --accent-soft-2:rgba(43,40,228,0.16);
       --border:rgba(19,19,24,0.10); --border-strong:rgba(19,19,24,0.18);
       --shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 20px 40px -22px rgba(43,40,228,0.20);
@@ -284,7 +285,7 @@
   :root[data-theme="light"]{
     --bg:#F5F5FB; --surface:#FFFFFF; --surface-2:#ECECFA;
     --ink:#131318; --ink-soft:#5E5E70; --ink-faint:#9C9CAE;
-    --accent:#2B28E4; --accent-dim:#2B28E4; --accent-ink:#FFFFFF;
+    --accent:#2B28E4; --accent-dim:#2B28E4; --accent-ink:#FFFFFF; --accent-text:#2B28E4;
     --accent-soft:rgba(43,40,228,0.08); --accent-soft-2:rgba(43,40,228,0.16);
     --border:rgba(19,19,24,0.10); --border-strong:rgba(19,19,24,0.18);
     --shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 20px 40px -22px rgba(43,40,228,0.20);
@@ -292,7 +293,7 @@
   }
 
   *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; scroll-padding-top:96px; }
+  html{ scroll-behavior:smooth; scroll-padding-block:96px 24px; }
   body{
     margin:0;
     background:var(--bg); color:var(--ink);
@@ -358,17 +359,18 @@
   .nav-toggle .nt-close{ display:none; }
   .nav-toggle[aria-expanded="true"] .nt-open{ display:none; }
   .nav-toggle[aria-expanded="true"] .nt-close{ display:block; }
-  @media (max-width:760px){
+  @media (max-width:1000px){
     nav.links{
       display:flex; flex-direction:column; gap:2px;
       position:fixed; inset:calc(58px + env(safe-area-inset-top,0px)) 16px auto 16px;
       background:var(--surface); border:1px solid var(--border); border-radius:16px;
       padding:10px; box-shadow:0 18px 40px rgba(0,0,0,0.28);
-      transform:translateY(-8px) scale(.98); opacity:0; pointer-events:none;
-      transition:opacity .22s var(--smooth), transform .22s var(--smooth);
+      max-height:calc(100vh - 130px); max-height:calc(100dvh - 130px); overflow-y:auto; /* ends above the sound button */
+      transform:translateY(-8px) scale(.98); opacity:0; visibility:hidden; pointer-events:none;
+      transition:opacity .22s var(--smooth), transform .22s var(--smooth), visibility .22s;
       z-index:39;
     }
-    nav.links.is-open{ transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+    nav.links.is-open{ transform:translateY(0) scale(1); opacity:1; visibility:visible; pointer-events:auto; }
     nav.links a{ padding:12px 14px; border-radius:10px; }
     .nav-toggle{ display:inline-flex; }
   }
@@ -518,7 +520,7 @@
   .btn:active .btn-inner{ transform:scale(.97) !important; }
 
   /* keyboard focus, everywhere, unmissable and on-brand */
-  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible{
+  a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visible, [tabindex]:focus-visible{
     outline:2px solid var(--accent); outline-offset:3px; border-radius:6px;
   }
   .btn:focus-visible, .theme-toggle:focus-visible, .nav-toggle:focus-visible, .sound-toggle:focus-visible{ border-radius:999px; }
@@ -779,11 +781,58 @@
   .skill-card .tags{ display:flex; flex-wrap:wrap; gap:7px; }
 
   /* =====================================================================
+     DEMOS — projects a visitor can open. Two pictures, the facts, a button.
+     An entry is only listed once its demo address works.
+     ===================================================================== */
+  .demo{
+    display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:44px; align-items:center;
+    margin-top:28px; padding:28px;
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
+  }
+  .section-lede + .demo{ margin-top:44px; }
+  .demo-media{ display:grid; gap:20px; }
+  .demo-kind{ font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--accent-text); }
+  .demo h3{ margin-top:8px; font-size:28px; font-weight:700; letter-spacing:-0.02em; line-height:1.15; }
+  .demo-text > p{ margin-top:12px; font-size:16px; }
+  .demo dl{ margin:20px 0 0; display:grid; gap:12px; font-size:15px; line-height:1.55; }
+  .demo dt{ font-weight:600; color:var(--ink); }
+  .demo dd{ margin:0; color:var(--ink-soft); }
+  .demo-text > p, .demo dd{ text-wrap:pretty; }
+  .demo-fig{ margin:0; }
+  .demo-fig video{ display:block; width:100%; height:auto; background:#131318; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
+  .demo-fig figcaption{ margin-top:8px; font-size:13.5px; color:var(--ink-soft); }
+  .demo-video-phone{ width:min(100%,260px); margin-inline:auto; }
+  .demo-stills{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .demo-stills a{ display:block; border-radius:var(--radius-m); }
+  .demo-stills img{ display:block; width:100%; height:auto; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
+  .demo-stills a:hover img{ border-color:var(--accent-text); }
+  .demo:has(.demo-media-two){ grid-template-columns:minmax(0,1fr); gap:28px; }
+  @media (min-width:901px){
+    .demo-media-two{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+    .demo-media-two:has(.demo-video-phone){ grid-template-columns:minmax(0,1fr) 260px; }
+    .demo-media-two + .demo-text dl{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:44px; }
+  }
+  .demo-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:28px; }
+  .demo-small{ grid-template-columns:minmax(0,1fr); gap:20px; align-content:start; margin-top:0; padding:20px; }
+  .demo-small h3{ font-size:22px; }
+  .demo dd a{ color:var(--accent-text); text-decoration:underline; }
+  @media (min-width:1101px){ .demo-small:has(.demo-video-phone){ grid-template-columns:210px minmax(0,1fr); gap:24px; } }
+  @media (max-width:900px){ .demo-grid{ grid-template-columns:minmax(0,1fr); gap:20px; } .demo-small{ padding:16px; } }
+  .demo-go{ display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .demo-go .btn-open, .demo-go .btn:hover{ border-color:var(--accent-text); color:var(--accent-text); }
+  @media (max-width:860px){
+    .demo{ grid-template-columns:minmax(0,1fr); gap:24px; padding:16px; }
+    .demo h3{ font-size:24px; }
+    .demo-go .btn{ width:100%; justify-content:center; }
+  }
+
+  /* =====================================================================
      MORE BUILDS — tight text rows, not heavy cards
      ===================================================================== */
   .more-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius-m); overflow:hidden; margin-top:8px; }
   @media (max-width:760px){ .more-grid{ grid-template-columns:1fr; } }
   .mrow{ background:var(--surface); padding:22px 24px; transition:background .3s var(--smooth), box-shadow .3s var(--smooth); }
+  .mrow:last-child:nth-child(odd){ grid-column:1 / -1; }
   .mrow:hover{ background:var(--surface-2); box-shadow:inset 3px 0 0 var(--accent); }
   .mrow h4{ font-size:14.5px; font-weight:600; margin-bottom:6px; }
   .mrow p{ font-size:13px; }
@@ -1102,7 +1151,8 @@
     transform:translate(-50%, 0) rotate(0deg) scaleX(1);
     will-change:left, transform;
   }
-  .mascot-bob{ animation:mascot-float 4.2s ease-in-out infinite; }
+  .mascot-bob{ animation:mascot-float 4.2s ease-in-out infinite; transition:opacity .25s var(--smooth), visibility .25s; }
+  .mascot-track.is-away .mascot-bob{ opacity:0; visibility:hidden; }
   @keyframes mascot-float{
     0%,100%{ transform:translateY(0); }
     50%{ transform:translateY(-7px); }
@@ -1230,6 +1280,7 @@
   <div class="wrap nav-inner">
     <span class="brand-word">Sasha <b>Tsamo</b></span>
     <nav class="links" id="navLinks">
+      <a href="#demos" class="magnetic">Demos</a>
       <a href="#experience" class="magnetic">Experience</a>
       <a href="#work" class="magnetic">Work</a>
       <a href="#skills" class="magnetic">Skills</a>
@@ -1272,7 +1323,7 @@
 
           <div class="hero-cta">
             <a class="btn btn-primary magnetic" id="heroCv" href="#cv" data-cv="cv-backend-ai"><span class="btn-inner">Download CV <span class="arr arr-dl">&darr;</span></span></a>
-            <a class="btn btn-ghost magnetic" href="#work"><span class="btn-inner">See the work <span class="arr">&rarr;</span></span></a>
+            <a class="btn btn-ghost magnetic" href="#demos"><span class="btn-inner">Try the demos <span class="arr">&rarr;</span></span></a>
             <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/sashajunior" target="_blank" rel="noopener"><span class="btn-inner">LinkedIn</span></a>
           </div>
 
@@ -1346,6 +1397,291 @@
           <div><dt>Badges</dt><dd><a href="#badges">Three Claude Academy course badges</a><span>Claude Code in Action, AI Fluency, Claude 101 &middot; December 2026</span></dd></div>
         </dl>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ DEMOS ============ -->
+  <section id="demos" aria-labelledby="demosTitle">
+    <div class="wrap">
+      <div class="eyebrow">Demos <span class="rule"></span></div>
+      <h2 class="section-title" id="demosTitle" data-words><span class="w"><span>See</span></span> <span class="w"><span>them</span></span> <span class="w"><span>for</span></span> <span class="w"><span>yourself.</span></span></h2>
+      <p class="section-lede reveal">Short recordings of each project in use. CRAVIES is also open to try, no account needed. Each one says what I did and who else worked on it.</p>
+      <!-- demos:start -->
+      <article class="demo reveal" id="demo-cravies">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/cravies.webp" aria-label="Building a bundle and checking out">
+              <source src="assets/demos/cravies.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/cravies.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/cravies.mp4">Watch the video: Building a bundle and checking out</a>
+            </video>
+            <figcaption>Building a bundle and checking out &middot; 31&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/cravies-2.webp" target="_blank" rel="noopener"><img src="assets/demos/cravies-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The cart with an 8-box pack and its total"></a><a href="assets/demos/cravies-3.webp" target="_blank" rel="noopener"><img src="assets/demos/cravies-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The order confirmation, which says nothing was charged"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Live demo · interview exercise</div>
+          <h3>CRAVIES</h3>
+          <p>An online cereal shop. You choose a pack, fill it with flavours and go through checkout.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code. The design was supplied.</dd></div>
+            <div><dt>Sample data</dt><dd>Prices, figures and reviews. No payment is taken.</dd></div>
+            <div><dt>Built with</dt><dd>React, TypeScript, Vite</dd></div>
+          </dl>
+          <div class="demo-go">
+            <a class="btn btn-ghost btn-open" href="demos/cravies/" target="_blank" rel="noopener" aria-label="Open the demo: CRAVIES"><span class="btn-inner">Open the demo <span class="arr">&rarr;</span></span></a>
+          </div>
+        </div>
+      </article>
+      <article class="demo reveal" id="demo-campus-monde">
+        <div class="demo-media demo-media-two">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/campus-monde-admin.webp" aria-label="The console: preparing and sending the contract">
+              <source src="assets/demos/campus-monde-admin.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/campus-monde-admin.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/campus-monde-admin.mp4">Watch the video: The console: preparing and sending the contract</a>
+            </video>
+            <figcaption>The console: preparing and sending the contract &middot; 47&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/campus-monde-admin-2.webp" target="_blank" rel="noopener"><img src="assets/demos/campus-monde-admin-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="Writing the cost proposal, with its total"></a><a href="assets/demos/campus-monde-admin-3.webp" target="_blank" rel="noopener"><img src="assets/demos/campus-monde-admin-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The contract marked as sent"></a></div>
+          </figure>
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/campus-monde-app.webp" aria-label="The phone app, filmed in a browser: signing it">
+              <source src="assets/demos/campus-monde-app.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/campus-monde-app.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/campus-monde-app.mp4">Watch the video: The phone app, filmed in a browser: signing it</a>
+            </video>
+            <figcaption>The phone app, filmed in a browser: signing it &middot; 33&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <h3>Campus Monde</h3>
+          <p>Staff prepare a study-abroad contract in the console. The client reads it and signs it in the phone app.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code: the server, the console and the phone app.</dd></div>
+            <div><dt>Sample data</dt><dd>The clients, the school, the contract and the amounts.</dd></div>
+            <div><dt>Built with</dt><dd>NestJS, PostgreSQL, Next.js, Flutter</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo reveal" id="demo-support-console">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/roisbet-support.webp" aria-label="Solving a deposit problem">
+              <source src="assets/demos/roisbet-support.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/roisbet-support.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/roisbet-support.mp4">Watch the video: Solving a deposit problem</a>
+            </video>
+            <figcaption>Solving a deposit problem &middot; 39&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/roisbet-support-2.webp" target="_blank" rel="noopener"><img src="assets/demos/roisbet-support-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The wallet credited during the conversation"></a><a href="assets/demos/roisbet-support-3.webp" target="_blank" rel="noopener"><img src="assets/demos/roisbet-support-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The player&rsquo;s new balance and last transactions"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · Corextreme (formerly AGD)</div>
+          <h3>Betting support console</h3>
+          <p>A player says a deposit is missing. The agent answers live, credits the wallet and closes the case.</p>
+          <dl>
+            <div><dt>My part</dt><dd>Most of the code: 43 of 49 commits.</dd></div>
+            <div><dt>Others</dt><dd>Five early commits under the team name “agd”, and one by a colleague.</dd></div>
+            <div><dt>Sample data</dt><dd>The players, the messages and the amounts. A small local server stands in for the company’s.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Socket.IO</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo reveal" id="demo-batipilot">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/batipilot.webp" aria-label="Approving an order before the cement runs out">
+              <source src="assets/demos/batipilot.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/batipilot.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/batipilot.mp4">Watch the video: Approving an order before the cement runs out</a>
+            </video>
+            <figcaption>Approving an order before the cement runs out &middot; 31&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/batipilot-2.webp" target="_blank" rel="noopener"><img src="assets/demos/batipilot-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="Stock on one site after the cement order was approved"></a><a href="assets/demos/batipilot-3.webp" target="_blank" rel="noopener"><img src="assets/demos/batipilot-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The planned and actual schedule of one site"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <h3>BatiPilot</h3>
+          <p>A manager sees every construction site on one page and settles what is blocking them.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>The company, the sites, the people and the amounts.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo reveal" id="demo-genius-w">
+        <div class="demo-media demo-media-two">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/genius-w.webp" aria-label="The public site">
+              <source src="assets/demos/genius-w.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/genius-w.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/genius-w.mp4">Watch the video: The public site</a>
+            </video>
+            <figcaption>The public site &middot; 44&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/genius-w-2.webp" target="_blank" rel="noopener"><img src="assets/demos/genius-w-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The portfolio page in the light theme"></a><a href="assets/demos/genius-w-3.webp" target="_blank" rel="noopener"><img src="assets/demos/genius-w-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="One look with its details"></a></div>
+          </figure>
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/genius-w-admin.webp" aria-label="The admin area, by Collyn Nguebeh">
+              <source src="assets/demos/genius-w-admin.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/genius-w-admin.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/genius-w-admin.mp4">Watch the video: The admin area, by Collyn Nguebeh</a>
+            </video>
+            <figcaption>The admin area, by Collyn Nguebeh &middot; 29&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/genius-w-admin-2.webp" target="_blank" rel="noopener"><img src="assets/demos/genius-w-admin-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="Writing a new article"></a><a href="assets/demos/genius-w-admin-3.webp" target="_blank" rel="noopener"><img src="assets/demos/genius-w-admin-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The article on the public site"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · client site</div>
+          <h3>GENIUS.W</h3>
+          <p>A French and English site for a couture house in Yaoundé, with light and dark themes.</p>
+          <dl>
+            <div><dt>My part</dt><dd>The public site.</dd></div>
+            <div><dt>Others</dt><dd>Collyn Nguebeh built the admin area and the phone menu.</dd></div>
+            <div><dt>Sample data</dt><dd>The email, the phone number and the article written in the video.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
+          </dl>
+        </div>
+      </article>
+      <div class="demo-grid">
+      <article class="demo demo-small reveal" id="demo-agriconnect">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/agriconnect.webp" aria-label="Buying as a customer, filmed in a browser">
+              <source src="assets/demos/agriconnect.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/agriconnect.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/agriconnect.mp4">Watch the video: Buying as a customer, filmed in a browser</a>
+            </video>
+            <figcaption>Buying as a customer, filmed in a browser &middot; 36&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB · prototype</div>
+          <h3>AgriConnect Sénégal</h3>
+          <p>Farmers sell straight to buyers. You browse nearby farms, fill a cart and check out with mobile money.</p>
+          <dl>
+            <div><dt>My part</dt><dd>The phone app.</dd></div>
+            <div><dt>Sample data</dt><dd>The products, the farms and the prices are built into the app. No order is sent and no payment is taken.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter</dd></div>
+            <div><dt>Photos</dt><dd>From Unsplash.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo demo-small reveal" id="demo-carshub">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/carshub.webp" aria-label="Booking a car, filmed in a browser">
+              <source src="assets/demos/carshub.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/carshub.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/carshub.mp4">Watch the video: Booking a car, filmed in a browser</a>
+            </video>
+            <figcaption>Booking a car, filmed in a browser &middot; 35&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <h3>CarsHub</h3>
+          <p>A car rental app for Côte d’Ivoire. You pick a car, choose the dates, see the total and book.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>The cars, the owners and the bookings. No payment is taken.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod</dd></div>
+            <div><dt>Photos</dt><dd>Alexander Migl, Alexander-93 and Dinkun Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, number plates blurred. Others are public domain or CC0. All from Wikimedia Commons.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo demo-small reveal" id="demo-house-manager">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/house-manager.webp" aria-label="From tenant to paid rent, filmed in a browser">
+              <source src="assets/demos/house-manager.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/house-manager.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/house-manager.mp4">Watch the video: From tenant to paid rent, filmed in a browser</a>
+            </video>
+            <figcaption>From tenant to paid rent, filmed in a browser &middot; 37&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB · prototype</div>
+          <h3>House Manager</h3>
+          <p>A landlord finds a tenant, opens the rent bill and marks it as paid.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>The tenants, the homes and the amounts. The paid mark changes the screen but is not saved yet.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod, SQLite</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo demo-small reveal" id="demo-zamin">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/zamin.webp" aria-label="From search to instalments, at phone size">
+              <source src="assets/demos/zamin.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/zamin.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/zamin.mp4">Watch the video: From search to instalments, at phone size</a>
+            </video>
+            <figcaption>From search to instalments, at phone size &middot; 40&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · client project</div>
+          <h3>Zamin</h3>
+          <p>A flight booking app where you pay half now and the rest over 3 to 12 months.</p>
+          <dl>
+            <div><dt>My part</dt><dd>Product and design decisions, and part of the reviews and merges. The code was written with AI tools.</dd></div>
+            <div><dt>Sample data</dt><dd>The flights, the prices, the traveller and the proof of payment. No payment is made.</dd></div>
+            <div><dt>Built with</dt><dd>React, TypeScript, Supabase</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo demo-small reveal" id="demo-gotit">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="540" height="520" poster="assets/demos/gotit.webp" aria-label="Encrypting, then decrypting, filmed in a browser">
+              <source src="assets/demos/gotit.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/gotit.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/gotit.mp4">Watch the video: Encrypting, then decrypting, filmed in a browser</a>
+            </video>
+            <figcaption>Encrypting, then decrypting, filmed in a browser &middot; 33&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · GoTiT (Total Supply Corp)</div>
+          <h3>Message encryption package</h3>
+          <p>A Flutter package that encrypts a message and turns it back into the original. This is its example app.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the package’s code.</dd></div>
+            <div><dt>Sample data</dt><dd>The two messages and the key.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Dart, AES-GCM</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo demo-small reveal" id="demo-bibliotheques">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/bibliotheques.webp" aria-label="Donating books, then the manager’s list">
+              <source src="assets/demos/bibliotheques.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/bibliotheques.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/bibliotheques.mp4">Watch the video: Donating books, then the manager’s list</a>
+            </video>
+            <figcaption>Donating books, then the manager’s list &middot; 38&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <h3>Bibliothèques Solidaires</h3>
+          <p>A charity site that collects books for libraries. A donor offers books in four steps, and the manager finds the donation in the list.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>The campaign, the donors and the numbers. The confirmation by email is not shown.</dd></div>
+            <div><dt>Built with</dt><dd>React, TypeScript, Django</dd></div>
+            <div><dt>Photos</dt><dd>Jonas Muth, CC0, from Wikimedia Commons.</dd></div>
+          </dl>
+        </div>
+      </article>
+      </div>
+      <!-- demos:end -->
     </div>
   </section>
 
@@ -1701,21 +2037,21 @@
             <span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4"/></svg></span>
           </summary>
           <div class="ibody">
-            <p>Digital library platform for a Cameroon education-access nonprofit — Node.js backend, React/Vite frontend, both owned solo.</p>
-            <div class="stack"><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Vite</span></div>
+            <p>Book donation platform for a Cameroon education-access nonprofit — Django backend, React/Vite frontend, both owned solo.</p>
+            <div class="stack"><span class="tag">Django</span><span class="tag">React</span><span class="tag">Vite</span></div>
           </div>
         </details>
 
         <details class="irow reveal">
           <summary>
             <span class="idx">06</span>
-            <span class="ititle"><h3>AgriConnect Sénégal</h3><span class="isub">AgriTech · Geospatial</span></span>
+            <span class="ititle"><h3>AgriConnect Sénégal</h3><span class="isub">AgriTech · Prototype</span></span>
             <span class="iwhen">JB WEB</span>
             <span class="chev"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4"/></svg></span>
           </summary>
           <div class="ibody">
-            <p>Agricultural coordination platform with PostGIS-backed geospatial matching between producers and buyers.</p>
-            <div class="stack"><span class="tag">Flutter</span><span class="tag">NestJS</span><span class="tag">PostGIS</span></div>
+            <p>Mobile app prototype where farmers sell straight to buyers: browsing, cart and mobile-money checkout, running on sample data.</p>
+            <div class="stack"><span class="tag">Flutter</span></div>
           </div>
         </details>
 
@@ -1781,9 +2117,7 @@
       <h2 class="section-title" data-words><span class="w"><span>Smaller</span></span> <span class="w"><span>in</span></span> <span class="w"><span>scope,</span></span> <span class="w"><span>still</span></span> <span class="w"><span>shipped.</span></span></h2>
       <div class="more-grid">
         <div class="mrow reveal"><h4>DriverHub</h4><p>Driver/logistics marketplace concept for professional drivers.</p><div class="stack"><span class="tag">Flutter</span></div></div>
-        <div class="mrow reveal"><h4>GENIUS.W</h4><p>Bilingual FR/EN showcase site for a haute-couture atelier, with adaptive light/dark theming.</p><div class="stack"><span class="tag">Next.js</span></div></div>
         <div class="mrow reveal"><h4>SWEB</h4><p>Beauty-service booking platform with a full admin dashboard.</p><div class="stack"><span class="tag">React</span><span class="tag">Tailwind</span></div></div>
-        <div class="mrow reveal"><h4>CRAVIES</h4><p>D2C cereal-subscription concept, later refactored to atomic design.</p><div class="stack"><span class="tag">React</span><span class="tag">TypeScript</span></div></div>
         <div class="mrow reveal"><h4>SID-CDG</h4><p>Monitoring &amp; evaluation platform for organizations tracking program indicators.</p><div class="stack"><span class="tag">Ruby on Rails</span></div></div>
         <div class="mrow reveal"><h4>Invoice Management Suite</h4><p>54+ endpoint Django API with a React web client and Flutter mobile app on top.</p><div class="stack"><span class="tag">Django</span><span class="tag">React</span><span class="tag">Flutter</span></div></div>
         <div class="mrow reveal"><h4>CMCI / WCL Platform</h4><p>Multi-app platform — admin, portal, and play surfaces, fully handover-documented.</p><div class="stack"><span class="tag">Multi-app</span></div></div>
@@ -2217,6 +2551,7 @@
     <div class="foot-links">
       <a href="mailto:junssashu@gmail.com" class="magnetic">Email</a>
       <a href="https://www.linkedin.com/in/sashajunior" target="_blank" rel="noopener me" class="magnetic">LinkedIn</a>
+      <a href="#demos" class="magnetic">Demos</a>
       <a href="#experience" class="magnetic">Experience</a>
       <a href="#work" class="magnetic">Work</a>
       <a href="#oss" class="magnetic">Packages</a>
@@ -2899,9 +3234,28 @@
       if (e.key === 'Escape') closeMenu();
     });
     window.addEventListener('resize', function(){
-      if (window.innerWidth > 760) closeMenu();
+      if (window.innerWidth > 1000) closeMenu();
     });
   })();
+
+  /* ---- the robot steps aside while the demos are on screen, so it never covers them ---- */
+  (function(){
+    var demos = document.getElementById('demos');
+    var robot = document.getElementById('mascotTrack');
+    if (!demos || !robot || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(entries){
+      robot.classList.toggle('is-away', entries[entries.length - 1].isIntersecting);
+    }).observe(demos);
+  })();
+
+  /* ---- Safari leaves captions off even when they are the default, and the demo videos have no sound:
+     turn them on at the first play; after that the visitor's choice stays ---- */
+  document.querySelectorAll('#demos video').forEach(function(v){
+    v.addEventListener('play', function(){
+      var t = v.textTracks[0];
+      if (t && t.mode === 'disabled') t.mode = 'showing';
+    }, { once:true });
+  });
 
   /* ---- footer copyright year ---- */
   var copyrightYear = document.getElementById('copyrightYear');
