@@ -792,8 +792,6 @@
   .section-lede + .demo{ margin-top:44px; }
   .demo-media{ position:relative; padding:0 48px 26px 0; }
   .demo-media img{ display:block; height:auto; }
-  .demo-wide{ width:100%; border-radius:var(--radius-m); border:1px solid var(--border-strong); }
-  .demo-phone{ position:absolute; right:0; bottom:0; width:21%; border-radius:var(--radius-m); border:4px solid #131318; outline:1px solid var(--border-strong); }
   .demo-kind{ font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--accent-text); }
   .demo h3{ margin-top:8px; font-size:28px; font-weight:700; letter-spacing:-0.02em; line-height:1.15; }
   .demo-text > p{ margin-top:12px; font-size:16px; }
@@ -1466,6 +1464,30 @@
             <div><dt>My part</dt><dd>All the code: the server, the console and the phone app.</dd></div>
             <div><dt>Sample data</dt><dd>The clients, the school, the contract and the amounts.</dd></div>
             <div><dt>Built with</dt><dd>NestJS, PostgreSQL, Next.js, Flutter</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo reveal" id="demo-support-console">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/roisbet-support.webp" aria-label="Solving a deposit problem">
+              <source src="assets/demos/roisbet-support.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/roisbet-support.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/roisbet-support.mp4">Watch the video: Solving a deposit problem</a>
+            </video>
+            <figcaption>Solving a deposit problem &middot; 39&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/roisbet-support-2.webp" target="_blank" rel="noopener"><img src="assets/demos/roisbet-support-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The wallet credited during the conversation"></a><a href="assets/demos/roisbet-support-3.webp" target="_blank" rel="noopener"><img src="assets/demos/roisbet-support-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The player&rsquo;s new balance and last transactions"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · Corextreme (formerly AGD)</div>
+          <h3>Betting support console</h3>
+          <p>A player says a deposit is missing. The agent answers live, credits the wallet and closes the case.</p>
+          <dl>
+            <div><dt>My part</dt><dd>Most of the code: 43 of 49 commits.</dd></div>
+            <div><dt>Others</dt><dd>Five early commits under the team name “agd”, and one by a colleague.</dd></div>
+            <div><dt>Sample data</dt><dd>The players, the messages and the amounts. A small local server stands in for the company’s.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Socket.IO</dd></div>
           </dl>
         </div>
       </article>
