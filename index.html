@@ -293,7 +293,7 @@
   }
 
   *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; scroll-padding-top:96px; }
+  html{ scroll-behavior:smooth; scroll-padding-block:96px 24px; }
   body{
     margin:0;
     background:var(--bg); color:var(--ink);
@@ -520,7 +520,7 @@
   .btn:active .btn-inner{ transform:scale(.97) !important; }
 
   /* keyboard focus, everywhere, unmissable and on-brand */
-  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible{
+  a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visible, [tabindex]:focus-visible{
     outline:2px solid var(--accent); outline-offset:3px; border-radius:6px;
   }
   .btn:focus-visible, .theme-toggle:focus-visible, .nav-toggle:focus-visible, .sound-toggle:focus-visible{ border-radius:999px; }
@@ -790,8 +790,7 @@
     background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
   }
   .section-lede + .demo{ margin-top:44px; }
-  .demo-media{ position:relative; padding:0 48px 26px 0; }
-  .demo-media img{ display:block; height:auto; }
+  .demo-media{ display:grid; gap:20px; }
   .demo-kind{ font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--accent-text); }
   .demo h3{ margin-top:8px; font-size:28px; font-weight:700; letter-spacing:-0.02em; line-height:1.15; }
   .demo-text > p{ margin-top:12px; font-size:16px; }
@@ -802,7 +801,6 @@
   .demo-fig{ margin:0; }
   .demo-fig video{ display:block; width:100%; height:auto; background:#131318; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
   .demo-fig figcaption{ margin-top:8px; font-size:13.5px; color:var(--ink-soft); }
-  .demo-media:has(.demo-fig){ padding:0; display:grid; gap:20px; }
   .demo-video-phone{ width:min(100%,260px); margin-inline:auto; }
   .demo-stills{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
   .demo-stills a{ display:block; border-radius:var(--radius-m); }
@@ -824,7 +822,6 @@
   .demo-go .btn-open, .demo-go .btn:hover{ border-color:var(--accent-text); color:var(--accent-text); }
   @media (max-width:860px){
     .demo{ grid-template-columns:minmax(0,1fr); gap:24px; padding:16px; }
-    .demo-media{ padding:0 24px 16px 0; }
     .demo h3{ font-size:24px; }
     .demo-go .btn{ width:100%; justify-content:center; }
   }
@@ -3250,6 +3247,15 @@
       robot.classList.toggle('is-away', entries[entries.length - 1].isIntersecting);
     }).observe(demos);
   })();
+
+  /* ---- Safari leaves captions off even when they are the default, and the demo videos have no sound:
+     turn them on at the first play; after that the visitor's choice stays ---- */
+  document.querySelectorAll('#demos video').forEach(function(v){
+    v.addEventListener('play', function(){
+      var t = v.textTracks[0];
+      if (t && t.mode === 'disabled') t.mode = 'showing';
+    }, { once:true });
+  });
 
   /* ---- footer copyright year ---- */
   var copyrightYear = document.getElementById('copyrightYear');
