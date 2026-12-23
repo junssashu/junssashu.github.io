@@ -806,6 +806,16 @@
   .demo-fig figcaption{ margin-top:8px; font-size:13.5px; color:var(--ink-soft); }
   .demo-media:has(.demo-fig){ padding:0; display:grid; gap:20px; }
   .demo-video-phone{ width:min(100%,260px); margin-inline:auto; }
+  .demo-stills{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .demo-stills a{ display:block; border-radius:var(--radius-m); }
+  .demo-stills img{ display:block; width:100%; height:auto; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
+  .demo-stills a:hover img{ border-color:var(--accent-text); }
+  .demo:has(.demo-media-two){ grid-template-columns:minmax(0,1fr); gap:28px; }
+  @media (min-width:901px){
+    .demo-media-two{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+    .demo-media-two:has(.demo-video-phone){ grid-template-columns:minmax(0,1fr) 260px; }
+    .demo-media-two + .demo-text dl{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:44px; }
+  }
   .demo-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:28px; }
   .demo-small{ grid-template-columns:minmax(0,1fr); gap:20px; align-content:start; margin-top:0; padding:20px; }
   .demo-small h3{ font-size:22px; }
@@ -1398,7 +1408,7 @@
     <div class="wrap">
       <div class="eyebrow">Demos <span class="rule"></span></div>
       <h2 class="section-title" id="demosTitle" data-words><span class="w"><span>See</span></span> <span class="w"><span>them</span></span> <span class="w"><span>for</span></span> <span class="w"><span>yourself.</span></span></h2>
-      <p class="section-lede reveal">Open the live demo and click through it, no account needed. Each project says what I did and who else worked on it.</p>
+      <p class="section-lede reveal">Short recordings of each project in use. CRAVIES is also open to try, no account needed. Each one says what I did and who else worked on it.</p>
       <!-- demos:start -->
       <article class="demo reveal" id="demo-cravies">
         <div class="demo-media">
@@ -1409,6 +1419,7 @@
               <a href="assets/demos/cravies.mp4">Watch the video: Building a bundle and checking out</a>
             </video>
             <figcaption>Building a bundle and checking out &middot; 29 s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/cravies-2.webp" target="_blank" rel="noopener"><img src="assets/demos/cravies-2-s.webp" width="400" height="223" loading="lazy" decoding="async" alt="The cart with an 8-box pack and its total"></a><a href="assets/demos/cravies-3.webp" target="_blank" rel="noopener"><img src="assets/demos/cravies-3-s.webp" width="400" height="223" loading="lazy" decoding="async" alt="The order confirmation, which says nothing was charged"></a></div>
           </figure>
         </div>
         <div class="demo-text">
@@ -1434,6 +1445,7 @@
               <a href="assets/demos/batipilot.mp4">Watch the video: Approving an order before the cement runs out</a>
             </video>
             <figcaption>Approving an order before the cement runs out &middot; 29 s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/batipilot-2.webp" target="_blank" rel="noopener"><img src="assets/demos/batipilot-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="Stock on one site after the cement order was approved"></a><a href="assets/demos/batipilot-3.webp" target="_blank" rel="noopener"><img src="assets/demos/batipilot-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The planned and actual schedule of one site"></a></div>
           </figure>
         </div>
         <div class="demo-text">
@@ -1443,6 +1455,39 @@
           <dl>
             <div><dt>My part</dt><dd>All the code.</dd></div>
             <div><dt>Sample data</dt><dd>The company, the sites, the people and the amounts.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="demo reveal" id="demo-genius-w">
+        <div class="demo-media demo-media-two">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="714" poster="assets/demos/genius-w.webp" aria-label="The public site">
+              <source src="assets/demos/genius-w.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/genius-w.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/genius-w.mp4">Watch the video: The public site</a>
+            </video>
+            <figcaption>The public site &middot; 33 s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/genius-w-2.webp" target="_blank" rel="noopener"><img src="assets/demos/genius-w-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The portfolio page in the light theme"></a><a href="assets/demos/genius-w-3.webp" target="_blank" rel="noopener"><img src="assets/demos/genius-w-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="One look with its details"></a></div>
+          </figure>
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="714" poster="assets/demos/genius-w-admin.webp" aria-label="The admin area, by Collyn Nguebeh">
+              <source src="assets/demos/genius-w-admin.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/genius-w-admin.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/genius-w-admin.mp4">Watch the video: The admin area, by Collyn Nguebeh</a>
+            </video>
+            <figcaption>The admin area, by Collyn Nguebeh &middot; 26 s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/genius-w-admin-2.webp" target="_blank" rel="noopener"><img src="assets/demos/genius-w-admin-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="Writing a new article"></a><a href="assets/demos/genius-w-admin-3.webp" target="_blank" rel="noopener"><img src="assets/demos/genius-w-admin-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The article on the public site"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · client site</div>
+          <h3>GENIUS.W</h3>
+          <p>A French and English site for a couture house in Yaoundé, with light and dark themes.</p>
+          <dl>
+            <div><dt>My part</dt><dd>The public site.</dd></div>
+            <div><dt>Others</dt><dd>Collyn Nguebeh built the admin area and the phone menu.</dd></div>
+            <div><dt>Sample data</dt><dd>The email, the phone number and the article written in the video.</dd></div>
             <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
           </dl>
         </div>
