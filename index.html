@@ -850,6 +850,11 @@
     .demo-media-two:has(.demo-video-phone){ grid-template-columns:minmax(0,1fr) 260px; }
     .demo-media-two + .demo-text dl{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:44px; }
   }
+  /* a long wall starts short; without scripts every tile is shown */
+  .demo-wall-short .demo:nth-child(n+12){ display:none; }
+  .demo-more{ display:block; margin:28px auto 0; }
+  .demo-more[hidden]{ display:none; }
+  .demo-more:hover{ border-color:var(--accent-text); color:var(--accent-text); }
   .demo-go{ display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
   .demo-go .btn-open, .demo-go .btn:hover{ border-color:var(--accent-text); color:var(--accent-text); }
   @media (max-width:1000px){ .demo-wall{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
@@ -3393,10 +3398,30 @@
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
     var saveData = navigator.connection && navigator.connection.saveData;
+    var wall = document.querySelector('#demos .demo-wall');
+    var more = document.querySelector('#demos .demo-more');
+    function showAll(all){
+      if (!more) return;
+      wall.classList.toggle('demo-wall-short', !all);
+      more.hidden = false;
+      more.setAttribute('aria-expanded', String(all));
+      more.textContent = all ? 'Show fewer' : more.dataset.all;
+    }
+    if (more){
+      more.dataset.all = more.textContent;
+      showAll(false);
+      more.addEventListener('click', function(){
+        var all = more.getAttribute('aria-expanded') !== 'true';
+        var firstHidden = wall.querySelector('.demo:nth-child(12) > summary');
+        showAll(all);
+        if (all) firstHidden.focus({ preventScroll:true });
+        else { tiles.forEach(function(d){ if (!d.offsetParent) d.open = false; }); more.scrollIntoView({ block:'center' }); }
+      });
+    }
     function start(v){ var p = v.play(); if (p) p.catch(function(){}); }
     function openFromAddress(){
       var d = /^#demo-[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
-      if (d) d.open = true;
+      if (d){ if (!d.offsetParent) showAll(true); d.open = true; }
     }
     tiles.forEach(function(d){
       var video = d.querySelector('video'), cover = d.querySelector('.demo-cover'), summary = d.querySelector('summary');
