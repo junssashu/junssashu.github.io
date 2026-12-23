@@ -258,6 +258,7 @@
     --accent:#5753FF;
     --accent-dim:#2B28E4;
     --accent-ink:#FFFFFF;
+    --accent-text:#A5A3FF;
     --accent-soft:rgba(87,83,255,0.14);
     --accent-soft-2:rgba(87,83,255,0.28);
     --border:rgba(255,255,255,0.09);
@@ -274,7 +275,7 @@
     :root:not([data-theme="dark"]){
       --bg:#F5F5FB; --surface:#FFFFFF; --surface-2:#ECECFA;
       --ink:#131318; --ink-soft:#5E5E70; --ink-faint:#9C9CAE;
-      --accent:#2B28E4; --accent-dim:#2B28E4; --accent-ink:#FFFFFF;
+      --accent:#2B28E4; --accent-dim:#2B28E4; --accent-ink:#FFFFFF; --accent-text:#2B28E4;
       --accent-soft:rgba(43,40,228,0.08); --accent-soft-2:rgba(43,40,228,0.16);
       --border:rgba(19,19,24,0.10); --border-strong:rgba(19,19,24,0.18);
       --shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 20px 40px -22px rgba(43,40,228,0.20);
@@ -284,7 +285,7 @@
   :root[data-theme="light"]{
     --bg:#F5F5FB; --surface:#FFFFFF; --surface-2:#ECECFA;
     --ink:#131318; --ink-soft:#5E5E70; --ink-faint:#9C9CAE;
-    --accent:#2B28E4; --accent-dim:#2B28E4; --accent-ink:#FFFFFF;
+    --accent:#2B28E4; --accent-dim:#2B28E4; --accent-ink:#FFFFFF; --accent-text:#2B28E4;
     --accent-soft:rgba(43,40,228,0.08); --accent-soft-2:rgba(43,40,228,0.16);
     --border:rgba(19,19,24,0.10); --border-strong:rgba(19,19,24,0.18);
     --shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 20px 40px -22px rgba(43,40,228,0.20);
@@ -780,11 +781,42 @@
   .skill-card .tags{ display:flex; flex-wrap:wrap; gap:7px; }
 
   /* =====================================================================
+     DEMOS — projects a visitor can open. Two pictures, the facts, a button.
+     An entry is only listed once its demo address works.
+     ===================================================================== */
+  .demo{
+    display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:44px; align-items:center;
+    margin-top:28px; padding:28px;
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
+  }
+  .section-lede + .demo{ margin-top:44px; }
+  .demo-media{ position:relative; padding:0 48px 26px 0; }
+  .demo-media img{ display:block; height:auto; }
+  .demo-wide{ width:100%; border-radius:var(--radius-m); border:1px solid var(--border-strong); }
+  .demo-phone{ position:absolute; right:0; bottom:0; width:21%; border-radius:var(--radius-m); border:4px solid #131318; outline:1px solid var(--border-strong); }
+  .demo-kind{ font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--accent-text); }
+  .demo h3{ margin-top:8px; font-size:28px; font-weight:700; letter-spacing:-0.02em; line-height:1.15; }
+  .demo-text > p{ margin-top:12px; font-size:16px; }
+  .demo dl{ margin:20px 0 0; display:grid; gap:12px; font-size:15px; line-height:1.55; }
+  .demo dt{ font-weight:600; color:var(--ink); }
+  .demo dd{ margin:0; color:var(--ink-soft); }
+  .demo-text > p, .demo dd{ text-wrap:pretty; }
+  .demo-go{ display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .demo-go .btn-open, .demo-go .btn:hover{ border-color:var(--accent-text); color:var(--accent-text); }
+  @media (max-width:860px){
+    .demo{ grid-template-columns:minmax(0,1fr); gap:24px; padding:16px; }
+    .demo-media{ padding:0 24px 16px 0; }
+    .demo h3{ font-size:24px; }
+    .demo-go .btn{ width:100%; justify-content:center; }
+  }
+
+  /* =====================================================================
      MORE BUILDS — tight text rows, not heavy cards
      ===================================================================== */
   .more-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius-m); overflow:hidden; margin-top:8px; }
   @media (max-width:760px){ .more-grid{ grid-template-columns:1fr; } }
   .mrow{ background:var(--surface); padding:22px 24px; transition:background .3s var(--smooth), box-shadow .3s var(--smooth); }
+  .mrow:last-child:nth-child(odd){ grid-column:1 / -1; }
   .mrow:hover{ background:var(--surface-2); box-shadow:inset 3px 0 0 var(--accent); }
   .mrow h4{ font-size:14.5px; font-weight:600; margin-bottom:6px; }
   .mrow p{ font-size:13px; }
@@ -1103,7 +1135,8 @@
     transform:translate(-50%, 0) rotate(0deg) scaleX(1);
     will-change:left, transform;
   }
-  .mascot-bob{ animation:mascot-float 4.2s ease-in-out infinite; }
+  .mascot-bob{ animation:mascot-float 4.2s ease-in-out infinite; transition:opacity .25s var(--smooth), visibility .25s; }
+  .mascot-track.is-away .mascot-bob{ opacity:0; visibility:hidden; }
   @keyframes mascot-float{
     0%,100%{ transform:translateY(0); }
     50%{ transform:translateY(-7px); }
@@ -1231,6 +1264,7 @@
   <div class="wrap nav-inner">
     <span class="brand-word">Sasha <b>Tsamo</b></span>
     <nav class="links" id="navLinks">
+      <a href="#demos" class="magnetic">Demos</a>
       <a href="#experience" class="magnetic">Experience</a>
       <a href="#work" class="magnetic">Work</a>
       <a href="#skills" class="magnetic">Skills</a>
@@ -1273,7 +1307,7 @@
 
           <div class="hero-cta">
             <a class="btn btn-primary magnetic" id="heroCv" href="#cv" data-cv="cv-backend-ai"><span class="btn-inner">Download CV <span class="arr arr-dl">&darr;</span></span></a>
-            <a class="btn btn-ghost magnetic" href="#work"><span class="btn-inner">See the work <span class="arr">&rarr;</span></span></a>
+            <a class="btn btn-ghost magnetic" href="#demos"><span class="btn-inner">Try the demos <span class="arr">&rarr;</span></span></a>
             <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/sashajunior" target="_blank" rel="noopener"><span class="btn-inner">LinkedIn</span></a>
           </div>
 
@@ -1347,6 +1381,33 @@
           <div><dt>Badges</dt><dd><a href="#badges">Three Claude Academy course badges</a><span>Claude Code in Action, AI Fluency, Claude 101 &middot; December 2026</span></dd></div>
         </dl>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ DEMOS ============ -->
+  <section id="demos" aria-labelledby="demosTitle">
+    <div class="wrap">
+      <div class="eyebrow">Demos <span class="rule"></span></div>
+      <h2 class="section-title" id="demosTitle" data-words><span class="w"><span>Open</span></span> <span class="w"><span>them</span></span> <span class="w"><span>and</span></span> <span class="w"><span>see</span></span> <span class="w"><span>for</span></span> <span class="w"><span>yourself.</span></span></h2>
+      <p class="section-lede reveal">Working copies you can click through, no account needed. Each one says what I did, who else worked on it, and what is sample data.</p>
+      <article class="demo reveal" id="demo-cravies">
+        <div class="demo-media">
+          <img class="demo-wide" src="assets/demos/cravies-desktop.webp" width="1200" height="750" loading="lazy" decoding="async" alt="CRAVIES product page: a row of drawn cereal boxes beside the pack and flavour choices">
+          <img class="demo-phone" src="assets/demos/cravies-phone.webp" width="360" height="779" loading="lazy" decoding="async" alt="The same page on a phone">
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Live demo &middot; interview exercise</div>
+          <h3>CRAVIES</h3>
+          <p>An online cereal shop. You choose a pack, fill it with flavours and go through checkout.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code. The design was supplied.</dd></div>
+            <div><dt>Sample data</dt><dd>Prices, figures and reviews. No payment is taken.</dd></div>
+          </dl>
+          <div class="demo-go">
+            <a class="btn btn-ghost btn-open" target="_blank" rel="noopener" aria-label="Open the demo: CRAVIES"><span class="btn-inner">Open the demo <span class="arr">&rarr;</span></span></a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1784,7 +1845,6 @@
         <div class="mrow reveal"><h4>DriverHub</h4><p>Driver/logistics marketplace concept for professional drivers.</p><div class="stack"><span class="tag">Flutter</span></div></div>
         <div class="mrow reveal"><h4>GENIUS.W</h4><p>Bilingual FR/EN showcase site for a haute-couture atelier, with adaptive light/dark theming.</p><div class="stack"><span class="tag">Next.js</span></div></div>
         <div class="mrow reveal"><h4>SWEB</h4><p>Beauty-service booking platform with a full admin dashboard.</p><div class="stack"><span class="tag">React</span><span class="tag">Tailwind</span></div></div>
-        <div class="mrow reveal"><h4>CRAVIES</h4><p>D2C cereal-subscription concept, later refactored to atomic design.</p><div class="stack"><span class="tag">React</span><span class="tag">TypeScript</span></div></div>
         <div class="mrow reveal"><h4>SID-CDG</h4><p>Monitoring &amp; evaluation platform for organizations tracking program indicators.</p><div class="stack"><span class="tag">Ruby on Rails</span></div></div>
         <div class="mrow reveal"><h4>Invoice Management Suite</h4><p>54+ endpoint Django API with a React web client and Flutter mobile app on top.</p><div class="stack"><span class="tag">Django</span><span class="tag">React</span><span class="tag">Flutter</span></div></div>
         <div class="mrow reveal"><h4>CMCI / WCL Platform</h4><p>Multi-app platform — admin, portal, and play surfaces, fully handover-documented.</p><div class="stack"><span class="tag">Multi-app</span></div></div>
@@ -2218,6 +2278,7 @@
     <div class="foot-links">
       <a href="mailto:junssashu@gmail.com" class="magnetic">Email</a>
       <a href="https://www.linkedin.com/in/sashajunior" target="_blank" rel="noopener me" class="magnetic">LinkedIn</a>
+      <a href="#demos" class="magnetic">Demos</a>
       <a href="#experience" class="magnetic">Experience</a>
       <a href="#work" class="magnetic">Work</a>
       <a href="#oss" class="magnetic">Open Source</a>
@@ -2902,6 +2963,16 @@
     window.addEventListener('resize', function(){
       if (window.innerWidth > 1000) closeMenu();
     });
+  })();
+
+  /* ---- the robot steps aside while the demos are on screen, so it never covers them ---- */
+  (function(){
+    var demos = document.getElementById('demos');
+    var robot = document.getElementById('mascotTrack');
+    if (!demos || !robot || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(entries){
+      robot.classList.toggle('is-away', entries[entries.length - 1].isIntersecting);
+    }).observe(demos);
   })();
 
   /* ---- footer copyright year ---- */
