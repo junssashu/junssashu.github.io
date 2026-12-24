@@ -786,7 +786,7 @@
      ===================================================================== */
   .demo-wall{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-flow:dense; gap:18px; margin-top:40px; }
   .demo{ min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); overflow:hidden; transition:border-color .25s var(--smooth); }
-  .demo > summary{ list-style:none; cursor:pointer; height:100%; padding-bottom:18px; -webkit-tap-highlight-color:transparent; }
+  .demo > summary{ position:relative; list-style:none; cursor:pointer; height:100%; padding-bottom:18px; -webkit-tap-highlight-color:transparent; }
   .demo > summary::-webkit-details-marker{ display:none; }
   .demo > summary:focus-visible{ outline-offset:-4px; border-radius:var(--radius-l); }
   /* the ring goes around the whole tile, where its picture cannot cover it */
@@ -799,6 +799,7 @@
   .demo-hook{ display:block; margin-top:4px; font-size:14px; line-height:1.45; color:var(--ink-soft); text-wrap:pretty; overflow-wrap:break-word; }
   .demo-close{ display:none; font-size:15px; font-weight:600; color:var(--accent-text); }
   .demo-badge{ display:inline-block; padding:4px 11px; border-radius:var(--radius-s); background:var(--accent-dim); color:var(--accent-ink); font-size:13px; font-weight:600; }
+  .demo:not(:first-child) > summary > .demo-badge{ position:absolute; z-index:1; top:10px; left:10px; margin-inline:0; }
   .demo-cover{ position:relative; display:block; aspect-ratio:16/10; overflow:hidden; background:var(--accent-soft); border-bottom:1px solid var(--border); }
   .demo-cover img, .demo-cover video{ display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
   .demo-cover video{ position:absolute; inset:0; opacity:0; transition:opacity .25s var(--smooth); }
@@ -882,6 +883,7 @@
     .demo:first-child:not([open]) h3{ font-size:20px; }
     .demo:first-child:not([open]) > summary{ min-height:clamp(150px,40vw,250px); }
     .demo-time{ right:6px; bottom:6px; padding:3px 7px; }
+    .demo:not(:first-child) > summary > .demo-badge{ top:6px; left:6px; padding:3px 7px; font-size:12px; }
   }
   /* small phones: two columns, or one when the visitor's text is much larger */
   @media (max-width:430px){
@@ -1469,7 +1471,7 @@
     <div class="wrap">
       <div class="eyebrow">Demos <span class="rule"></span></div>
       <h2 class="section-title" id="demosTitle" data-words><span class="w"><span>See</span></span> <span class="w"><span>them</span></span> <span class="w"><span>for</span></span> <span class="w"><span>yourself.</span></span></h2>
-      <p class="section-lede reveal">Pick a project to watch it in use. CRAVIES is also open to try, no account needed. Each one says what I did and who else worked on it.</p>
+      <p class="section-lede reveal">Pick a project to watch it in use. The ones marked “Open to try” also run in your browser, no account needed. Each one says what I did and who else worked on it.</p>
       <!-- demos:start -->
       <div class="demo-wall reveal">
         <details class="demo" name="demo" id="demo-cravies">
@@ -1707,6 +1709,7 @@
         <details class="demo" name="demo" id="demo-genius-w">
           <summary>
             <span class="demo-cover"><img src="assets/demos/genius-w-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">1:13</span></span>
+          <span class="demo-badge">Open to try</span>
             <h3>GENIUS.W</h3>
             <span class="demo-hook">A couture house, in French and English</span>
             <span class="demo-close">Close</span>
@@ -1733,7 +1736,7 @@
           </figure>
         </div>
         <div class="demo-text">
-          <div class="demo-kind">Video · client site</div>
+          <div class="demo-kind">Live demo · client site</div>
           <p>A French and English site for a couture house in Yaoundé, with light and dark themes.</p>
           <dl>
             <div><dt>My part</dt><dd>The public site.</dd></div>
@@ -1741,6 +1744,9 @@
             <div><dt>Sample data</dt><dd>The email, the phone number and the article written in the video.</dd></div>
             <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
           </dl>
+          <div class="demo-go">
+            <a class="btn btn-ghost btn-open" href="https://genius-w-vitrine.vercel.app" target="_blank" rel="noopener" aria-label="Open the demo: GENIUS.W"><span class="btn-inner">Open the demo <span class="arr">&rarr;</span></span></a>
+          </div>
         </div>
           </div>
         </details>
