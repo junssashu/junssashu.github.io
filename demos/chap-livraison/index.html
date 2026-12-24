@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chap Livraison demo · Juns Sashu</title>
+<meta name="description" content="Try Chap Livraison in your browser: Send a parcel between two towns, with a rider you choose. Invented data, no account needed.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Chap Livraison demo">
+<meta property="og:description" content="Send a parcel between two towns, with a rider you choose. Invented data, no account needed.">
+<meta property="og:image" content="https://junssashu.github.io/assets/demos/chap-livraison.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0F; --surface:#131319; --ink:#F4F4FA; --ink-soft:#9A9AB0; --accent-text:#A5A3FF;
+    --border-strong:rgba(255,255,255,.16); --bezel:#24242F; color-scheme:dark;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#F5F5FB; --surface:#FFFFFF; --ink:#131318; --ink-soft:#5E5E70; --accent-text:#2B28E4;
+      --border-strong:rgba(19,19,24,.18); --bezel:#131318; color-scheme:light;
+    }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.6 Poppins,ui-sans-serif,system-ui,sans-serif; }
+  a{ color:var(--accent-text); text-underline-offset:3px; }
+  a:focus-visible, summary:focus-visible, iframe:focus-visible{ outline:3px solid var(--accent-text); outline-offset:3px; border-radius:6px; }
+  h1{ margin:0; font-size:40px; line-height:1.15; font-weight:700; overflow-wrap:anywhere; }
+  .page{ display:grid; grid-template-columns:minmax(0,440px) 414px; justify-content:center; align-items:center; gap:72px; min-height:100dvh; padding:24px 32px; }
+  .back{ display:inline-block; margin-bottom:28px; padding:8px 0; }
+  .line{ margin:12px 0 28px; font-size:18px; }
+  .try > summary{ list-style:none; font-weight:600; }
+  .try > summary::-webkit-details-marker{ display:none; }
+  .try ol{ margin:8px 0 28px; padding-left:22px; }
+  .try li{ margin-bottom:8px; padding-left:4px; }
+  .note{ margin:0; color:var(--ink-soft); font-size:14px; }
+  .phone{ position:relative; height:min(868px, calc(100dvh - 48px)); padding:12px; background:var(--bezel); border:1px solid var(--border-strong); border-radius:44px; }
+  .screen{ position:relative; height:100%; overflow:hidden; border-radius:32px; background:var(--surface); }
+  .screen iframe{ position:relative; display:block; width:100%; height:100%; border:0; opacity:0; }
+  .ready .screen iframe{ opacity:1; }
+  .wait{ position:absolute; inset:0; display:grid; place-content:center; padding:24px; text-align:center; }
+  .wait p{ margin:0; }
+  .wait [hidden]{ display:none; }
+  .ready .wait{ display:none; }
+  @media (min-width:960px){ .try > summary{ pointer-events:none; } }
+  @media (max-width:959px){
+    .page{ display:flex; flex-direction:column; align-items:stretch; gap:0; height:100dvh; min-height:0; padding:0; }
+    .about{ position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:0 14px; padding:max(4px, env(safe-area-inset-top)) 16px 4px; background:var(--surface); border-bottom:1px solid var(--border-strong); }
+    .back{ margin:0; padding:10px 0; font-size:14px; }
+    .back span{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    h1{ flex:1; font-size:16px; font-weight:600; }
+    .line, .note{ display:none; }
+    .try > summary{ padding:10px 0; color:var(--accent-text); font-size:14px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+    .try[open] > div{ position:absolute; inset:100% 0 auto; max-height:70dvh; overflow:auto; padding:16px 20px; background:var(--surface); border-bottom:1px solid var(--border-strong); }
+    .try ol{ margin:0 0 12px; }
+    .try .note{ display:block; }
+    .phone{ flex:1; height:auto; min-height:0; padding:0; border:0; border-radius:0; }
+    .screen{ border-radius:0; }
+  }
+  @media (min-width:960px){ .try .note{ display:none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="about">
+    <a class="back" href="../../#demo-chap-livraison" aria-label="Back to the portfolio">← Back<span> to the portfolio</span></a>
+    <h1>Chap Livraison</h1>
+    <p class="line">Send a parcel between two towns, with a rider you choose.</p>
+    <details class="try" open>
+      <summary>What to try</summary>
+      <div>
+        <ol>
+          <li>Press “Colis”, then “Suivant”.</li>
+          <li>Enter two addresses, with any names and phone numbers.</li>
+          <li>Describe the parcel, check the price and choose a rider.</li>
+          <li>Choose how to pay, then press “Payer maintenant”.</li>
+        </ol>
+        <p class="note">A prototype, in French, opened after its sign-in screen. The riders, prices and requests are invented, and no payment is taken.</p>
+      </div>
+    </details>
+    <p class="note">A prototype, in French, opened after its sign-in screen. The riders, prices and requests are invented, and no payment is taken.</p>
+  </div>
+  <div class="phone" id="phone">
+    <div class="screen">
+      <div class="wait" role="status">
+        <p id="loading">Loading the app…</p>
+        <p id="slow" hidden>The app is taking longer than usual to load. You can <a href="../../#demo-chap-livraison">watch the video</a> instead.</p>
+        <noscript><p>This app needs JavaScript. You can <a href="../../#demo-chap-livraison">watch the video</a> instead.</p></noscript>
+      </div>
+      <iframe src="app/#/client/home" title="Chap Livraison app" allow="clipboard-write"></iframe>
+    </div>
+  </div>
+</main>
+<script>
+  // The app says when its first screen is drawn; until then the loading text stays visible.
+  const phone = document.getElementById('phone');
+  const slow = setTimeout(() => {
+    document.getElementById('loading').hidden = true;
+    document.getElementById('slow').hidden = false;
+  }, 25000);
+  addEventListener('message', (event) => {
+    if (event.origin !== location.origin || event.data !== 'app-ready') return;
+    clearTimeout(slow);
+    phone.classList.add('ready');
+  });
+  if (matchMedia('(max-width:959px)').matches) document.querySelector('.try').open = false;
+</script>
+</body>
+</html>
