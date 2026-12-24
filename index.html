@@ -831,7 +831,7 @@
 
   .demo-media{ display:grid; gap:20px; }
   .demo-kind{ font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--accent-text); }
-  .demo-text > p{ margin-top:12px; font-size:16px; }
+  .demo-text > p{ margin-top:12px; max-width:60ch; font-size:16px; }
   .demo dl{ margin:20px 0 0; display:grid; gap:12px; font-size:15px; line-height:1.55; }
   .demo dt{ font-weight:600; color:var(--ink); }
   .demo dd{ margin:0; color:var(--ink-soft); }
@@ -841,6 +841,7 @@
   .demo-fig video{ display:block; width:100%; height:auto; background:#131318; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
   .demo-fig figcaption{ margin-top:8px; font-size:13.5px; color:var(--ink-soft); }
   .demo-video-phone{ width:min(100%,260px); margin-inline:auto; }
+  .demo-media-two:has(.demo-video-phone + .demo-video-phone){ grid-template-columns:repeat(auto-fit,min(100%,260px)); justify-content:center; }
   .demo-stills{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
   .demo-stills a{ display:block; border-radius:var(--radius-m); }
   .demo-stills img{ display:block; width:100%; height:auto; border:1px solid var(--border-strong); border-radius:var(--radius-m); }
@@ -848,8 +849,21 @@
   @media (min-width:901px){
     .demo-media-two{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
     .demo-media-two:has(.demo-video-phone){ grid-template-columns:minmax(0,1fr) 260px; }
+    .demo-media-two:has(.demo-video-phone + .demo-fig){ grid-template-columns:260px minmax(0,1fr); }
+    .demo-media-two:has(.demo-video-phone + .demo-video-phone){ grid-template-columns:260px 260px; justify-content:start; }
     .demo-media-two + .demo-text dl{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:44px; }
   }
+  @media (min-width:1100px){
+    .demo-body:has(.demo-video-phone + .demo-video-phone){ grid-template-columns:540px minmax(0,60ch); gap:44px; }
+    .demo-media-two:has(.demo-video-phone + .demo-video-phone) + .demo-text dl{ grid-template-columns:minmax(0,1fr); }
+  }
+  /* a long wall starts short; without scripts every tile is shown */
+  .demo-wall-short .demo:nth-child(n+12){ display:none; }
+  /* the page scrolls to the opened tile itself; Safari's scroll anchoring would move it a second time */
+  html:has(#demos details[open]){ overflow-anchor:none; }
+  .demo-more{ display:block; margin:28px auto 0; background:var(--surface); border:1px solid var(--border-strong); color:var(--ink); cursor:pointer; }
+  .demo-more[hidden]{ display:none; }
+  .demo-more:hover{ border-color:var(--accent-text); color:var(--accent-text); }
   .demo-go{ display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
   .demo-go .btn-open, .demo-go .btn:hover{ border-color:var(--accent-text); color:var(--accent-text); }
   @media (max-width:1000px){ .demo-wall{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
@@ -1492,6 +1506,136 @@
         </div>
           </div>
         </details>
+        <details class="demo" name="demo" id="demo-landoure-market">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/landoure-market-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:39</span></span>
+            <h3>Landouré Market</h3>
+            <span class="demo-hook">African buyers order from Chinese suppliers</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/landoure-market.webp" aria-label="From a product page to a paid order">
+              <source src="assets/demos/landoure-market.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/landoure-market.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/landoure-market.mp4">Watch the video: From a product page to a paid order</a>
+            </video>
+            <figcaption>From a product page to a paid order &middot; 39&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/landoure-market-2.webp" target="_blank" rel="noopener"><img src="assets/demos/landoure-market-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The order form with goods, commission and freight in CFA francs"></a><a href="assets/demos/landoure-market-3.webp" target="_blank" rel="noopener"><img src="assets/demos/landoure-market-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The buyer&rsquo;s order page after the simulated payment"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <p>A buyer in Côte d&rsquo;Ivoire orders goods from a Chinese supplier and sees the full price in CFA francs. The supplier confirms the price, then the buyer pays.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>The buyer, the supplier, the products, the prices, the freight rates, the exchange rate and the payment. The payment runs on a simulator, so no money moves.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, NestJS, PostgreSQL, Redis</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-sag-ci">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/sag-ci-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:57</span></span>
+            <h3>SAG-CI</h3>
+            <span class="demo-hook">Weighing and paying a rubber delivery</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media demo-media-two">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/sag-ci-app.webp" aria-label="The phone app, filmed in a browser: weighing and paying">
+              <source src="assets/demos/sag-ci-app.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/sag-ci-app.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/sag-ci-app.mp4">Watch the video: The phone app, filmed in a browser: weighing and paying</a>
+            </video>
+            <figcaption>The phone app, filmed in a browser: weighing and paying &middot; 31&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/sag-ci-app-2.webp" target="_blank" rel="noopener"><img src="assets/demos/sag-ci-app-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="The weighing ticket with the amount worked out"></a><a href="assets/demos/sag-ci-app-3.webp" target="_blank" rel="noopener"><img src="assets/demos/sag-ci-app-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="The weigher&rsquo;s balance after paying the planter"></a></div>
+          </figure>
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/sag-ci-admin.webp" aria-label="The office site: the same weighing, paid">
+              <source src="assets/demos/sag-ci-admin.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/sag-ci-admin.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/sag-ci-admin.mp4">Watch the video: The office site: the same weighing, paid</a>
+            </video>
+            <figcaption>The office site: the same weighing, paid &middot; 26&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/sag-ci-admin-2.webp" target="_blank" rel="noopener"><img src="assets/demos/sag-ci-admin-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The photo of the weighing slip"></a><a href="assets/demos/sag-ci-admin-3.webp" target="_blank" rel="noopener"><img src="assets/demos/sag-ci-admin-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The payment in the accounting journal"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <p>A farming cooperative weighs a planter&rsquo;s delivery on a phone and pays for it. The office then sees the ticket, its photo and the payment.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code: the phone app, the server and the office site.</dd></div>
+            <div><dt>Sample data</dt><dd>The people, the phone numbers, the weighings, the slip photo and the amounts. The Wave payment is simulated. Login codes are blanked out.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, FastAPI, PostgreSQL, Redis, Next.js</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-support-console">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/support-console-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:39</span></span>
+            <h3>Betting support console</h3>
+            <span class="demo-hook">Solving a missing deposit, live</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/roisbet-support.webp" aria-label="Solving a deposit problem">
+              <source src="assets/demos/roisbet-support.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/roisbet-support.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/roisbet-support.mp4">Watch the video: Solving a deposit problem</a>
+            </video>
+            <figcaption>Solving a deposit problem &middot; 39&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/roisbet-support-2.webp" target="_blank" rel="noopener"><img src="assets/demos/roisbet-support-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The wallet credited during the conversation"></a><a href="assets/demos/roisbet-support-3.webp" target="_blank" rel="noopener"><img src="assets/demos/roisbet-support-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The player&rsquo;s new balance and last transactions"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · Corextreme (formerly AGD)</div>
+          <p>A player says a deposit is missing. The agent answers live, credits the wallet and closes the case.</p>
+          <dl>
+            <div><dt>My part</dt><dd>Most of the code: 43 of 49 commits.</dd></div>
+            <div><dt>Others</dt><dd>Five early commits under the team name “agd”, and one by a colleague.</dd></div>
+            <div><dt>Sample data</dt><dd>The players, the messages and the amounts. A small local server stands in for the company’s.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Socket.IO</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-document-studio">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/document-studio-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:45</span></span>
+            <h3>Document Studio</h3>
+            <span class="demo-hook">From a short brief to a signed proposal</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/document-studio.webp" aria-label="Sending a proposal and getting it signed">
+              <source src="assets/demos/document-studio.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/document-studio.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/document-studio.mp4">Watch the video: Sending a proposal and getting it signed</a>
+            </video>
+            <figcaption>Sending a proposal and getting it signed &middot; 45&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/document-studio-2.webp" target="_blank" rel="noopener"><img src="assets/demos/document-studio-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The cover of the proposal the client will receive"></a><a href="assets/demos/document-studio-3.webp" target="_blank" rel="noopener"><img src="assets/demos/document-studio-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The signature record of a signed proposal"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <p>The team drafts a website proposal and sends a link. The client reads it, signs on screen, and the studio sees it signed.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code: every commit in its repository.</dd></div>
+            <div><dt>Sample data</dt><dd>The clients, their names and signatures, the manager named in the document and its signature and stamp. The AI draft is a fixed test answer.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Supabase Auth, Playwright</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
         <details class="demo" name="demo" id="demo-campus-monde">
           <summary>
             <span class="demo-cover"><img src="assets/demos/campus-monde-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">1:20</span></span>
@@ -1530,63 +1674,32 @@
         </div>
           </div>
         </details>
-        <details class="demo" name="demo" id="demo-support-console">
+        <details class="demo" name="demo" id="demo-nova-pay">
           <summary>
-            <span class="demo-cover"><img src="assets/demos/support-console-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:39</span></span>
-            <h3>Betting support console</h3>
-            <span class="demo-hook">Solving a missing deposit, live</span>
+            <span class="demo-cover"><img src="assets/demos/nova-pay-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:43</span></span>
+            <h3>Nova Pay</h3>
+            <span class="demo-hook">Money sent from one office to another</span>
             <span class="demo-close">Close</span>
           </summary>
           <div class="demo-body">
         <div class="demo-media">
           <figure class="demo-fig">
-            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/roisbet-support.webp" aria-label="Solving a deposit problem">
-              <source src="assets/demos/roisbet-support.mp4" type="video/mp4">
-              <track kind="captions" src="assets/demos/roisbet-support.vtt" srclang="en" label="English" default>
-              <a href="assets/demos/roisbet-support.mp4">Watch the video: Solving a deposit problem</a>
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/nova-pay.webp" aria-label="From a new transfer to the payment">
+              <source src="assets/demos/nova-pay.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/nova-pay.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/nova-pay.mp4">Watch the video: From a new transfer to the payment</a>
             </video>
-            <figcaption>Solving a deposit problem &middot; 39&nbsp;s</figcaption>
-            <div class="demo-stills"><a href="assets/demos/roisbet-support-2.webp" target="_blank" rel="noopener"><img src="assets/demos/roisbet-support-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The wallet credited during the conversation"></a><a href="assets/demos/roisbet-support-3.webp" target="_blank" rel="noopener"><img src="assets/demos/roisbet-support-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The player&rsquo;s new balance and last transactions"></a></div>
-          </figure>
-        </div>
-        <div class="demo-text">
-          <div class="demo-kind">Video · Corextreme (formerly AGD)</div>
-          <p>A player says a deposit is missing. The agent answers live, credits the wallet and closes the case.</p>
-          <dl>
-            <div><dt>My part</dt><dd>Most of the code: 43 of 49 commits.</dd></div>
-            <div><dt>Others</dt><dd>Five early commits under the team name “agd”, and one by a colleague.</dd></div>
-            <div><dt>Sample data</dt><dd>The players, the messages and the amounts. A small local server stands in for the company’s.</dd></div>
-            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Socket.IO</dd></div>
-          </dl>
-        </div>
-          </div>
-        </details>
-        <details class="demo" name="demo" id="demo-batipilot">
-          <summary>
-            <span class="demo-cover"><img src="assets/demos/batipilot-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:31</span></span>
-            <h3>BatiPilot</h3>
-            <span class="demo-hook">Every building site on one page</span>
-            <span class="demo-close">Close</span>
-          </summary>
-          <div class="demo-body">
-        <div class="demo-media">
-          <figure class="demo-fig">
-            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/batipilot.webp" aria-label="Approving an order before the cement runs out">
-              <source src="assets/demos/batipilot.mp4" type="video/mp4">
-              <track kind="captions" src="assets/demos/batipilot.vtt" srclang="en" label="English" default>
-              <a href="assets/demos/batipilot.mp4">Watch the video: Approving an order before the cement runs out</a>
-            </video>
-            <figcaption>Approving an order before the cement runs out &middot; 31&nbsp;s</figcaption>
-            <div class="demo-stills"><a href="assets/demos/batipilot-2.webp" target="_blank" rel="noopener"><img src="assets/demos/batipilot-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="Stock on one site after the cement order was approved"></a><a href="assets/demos/batipilot-3.webp" target="_blank" rel="noopener"><img src="assets/demos/batipilot-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The planned and actual schedule of one site"></a></div>
+            <figcaption>From a new transfer to the payment &middot; 43&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/nova-pay-2.webp" target="_blank" rel="noopener"><img src="assets/demos/nova-pay-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The transfer marked as paid in the Dubai office"></a><a href="assets/demos/nova-pay-3.webp" target="_blank" rel="noopener"><img src="assets/demos/nova-pay-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The Dubai office wallet after the payment"></a></div>
           </figure>
         </div>
         <div class="demo-text">
           <div class="demo-kind">Video · JB WEB</div>
-          <p>A manager sees every construction site on one page and settles what is blocking them.</p>
+          <p>An agent in Lomé records a transfer to a supplier, and the office in Dubai pays it after checking a secret code. The screens are in French.</p>
           <dl>
             <div><dt>My part</dt><dd>All the code.</dd></div>
-            <div><dt>Sample data</dt><dd>The company, the sites, the people and the amounts.</dd></div>
-            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
+            <div><dt>Sample data</dt><dd>The offices&rsquo; data, the agents, the merchant and phone number, the supplier, the ID document, the exchange rates, the amounts and the wallet balances. No real money moves.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, NestJS, PostgreSQL, Drizzle</dd></div>
           </dl>
         </div>
           </div>
@@ -1631,32 +1744,170 @@
         </div>
           </div>
         </details>
-        <details class="demo" name="demo" id="demo-agriconnect">
+        <details class="demo" name="demo" id="demo-resto-express">
           <summary>
-            <span class="demo-cover demo-cover-phone"><img src="assets/demos/agriconnect-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:36</span></span>
-            <h3>AgriConnect Sénégal</h3>
-            <span class="demo-hook">Farmers selling straight to buyers</span>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/resto-express-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">1:00</span></span>
+            <h3>Resto Express</h3>
+            <span class="demo-hook">Order a meal in Abidjan and follow it</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media demo-media-two">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/resto-express.webp" aria-label="The customer: order, follow the delivery and rate it (phone app filmed in a browser)">
+              <source src="assets/demos/resto-express.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/resto-express.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/resto-express.mp4">Watch the video: The customer: order, follow the delivery and rate it (phone app filmed in a browser)</a>
+            </video>
+            <figcaption>The customer: order, follow the delivery and rate it (phone app filmed in a browser) &middot; 34&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/resto-express-2.webp" target="_blank" rel="noopener"><img src="assets/demos/resto-express-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Checkout with cash payment and the order total"></a><a href="assets/demos/resto-express-3.webp" target="_blank" rel="noopener"><img src="assets/demos/resto-express-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Order tracking with each delivery step"></a></div>
+          </figure>
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/resto-express-restaurant.webp" aria-label="The restaurant: accept an order, cook it and manage the menu">
+              <source src="assets/demos/resto-express-restaurant.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/resto-express-restaurant.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/resto-express-restaurant.mp4">Watch the video: The restaurant: accept an order, cook it and manage the menu</a>
+            </video>
+            <figcaption>The restaurant: accept an order, cook it and manage the menu &middot; 25&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/resto-express-restaurant-2.webp" target="_blank" rel="noopener"><img src="assets/demos/resto-express-restaurant-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Order details before cooking starts"></a><a href="assets/demos/resto-express-restaurant-3.webp" target="_blank" rel="noopener"><img src="assets/demos/resto-express-restaurant-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="The same order marked ready"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <p>A food ordering and delivery app. A customer orders a dish and follows each step, and the restaurant handles orders and its menu.</p>
+          <dl>
+            <div><dt>My part</dt><dd>Every commit in the history: the app and the Supabase back end.</dd></div>
+            <div><dt>Sample data</dt><dd>The restaurants, dishes, people, orders and amounts. A local stand-in answers for the back end and moves the order along.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod, Supabase</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-batipilot">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/batipilot-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:31</span></span>
+            <h3>BatiPilot</h3>
+            <span class="demo-hook">Every building site on one page</span>
             <span class="demo-close">Close</span>
           </summary>
           <div class="demo-body">
         <div class="demo-media">
-          <figure class="demo-fig demo-video-phone">
-            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/agriconnect.webp" aria-label="Buying as a customer, filmed in a browser">
-              <source src="assets/demos/agriconnect.mp4" type="video/mp4">
-              <track kind="captions" src="assets/demos/agriconnect.vtt" srclang="en" label="English" default>
-              <a href="assets/demos/agriconnect.mp4">Watch the video: Buying as a customer, filmed in a browser</a>
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/batipilot.webp" aria-label="Approving an order before the cement runs out">
+              <source src="assets/demos/batipilot.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/batipilot.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/batipilot.mp4">Watch the video: Approving an order before the cement runs out</a>
             </video>
-            <figcaption>Buying as a customer, filmed in a browser &middot; 36&nbsp;s</figcaption>
+            <figcaption>Approving an order before the cement runs out &middot; 31&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/batipilot-2.webp" target="_blank" rel="noopener"><img src="assets/demos/batipilot-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="Stock on one site after the cement order was approved"></a><a href="assets/demos/batipilot-3.webp" target="_blank" rel="noopener"><img src="assets/demos/batipilot-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The planned and actual schedule of one site"></a></div>
           </figure>
         </div>
         <div class="demo-text">
-          <div class="demo-kind">Video · JB WEB · prototype</div>
-          <p>Farmers sell straight to buyers. You browse nearby farms, fill a cart and check out with mobile money.</p>
+          <div class="demo-kind">Video · JB WEB</div>
+          <p>A manager sees every construction site on one page and settles what is blocking them.</p>
           <dl>
-            <div><dt>My part</dt><dd>The phone app.</dd></div>
-            <div><dt>Sample data</dt><dd>The products, the farms and the prices are built into the app. No order is sent and no payment is taken.</dd></div>
-            <div><dt>Built with</dt><dd>Flutter</dd></div>
-            <div><dt>Photos</dt><dd>From Unsplash.</dd></div>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>The company, the sites, the people and the amounts.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-city-pro">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/city-pro-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">1:02</span></span>
+            <h3>City Pro</h3>
+            <span class="demo-hook">Home and city cleaning jobs, quote to rating</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media demo-media-two">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/city-pro.webp" aria-label="The client: quote, signature, follow-up and rating (phone app filmed in a browser)">
+              <source src="assets/demos/city-pro.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/city-pro.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/city-pro.mp4">Watch the video: The client: quote, signature, follow-up and rating (phone app filmed in a browser)</a>
+            </video>
+            <figcaption>The client: quote, signature, follow-up and rating (phone app filmed in a browser) &middot; 37&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/city-pro-2.webp" target="_blank" rel="noopener"><img src="assets/demos/city-pro-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="A quote of 58 000 FCFA with its three lines, ready to accept"></a><a href="assets/demos/city-pro-3.webp" target="_blank" rel="noopener"><img src="assets/demos/city-pro-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="The job follow-up screen with the agent and the progress bar"></a></div>
+          </figure>
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/city-pro-agent.webp" aria-label="The agent: tasks, report and pay screen">
+              <source src="assets/demos/city-pro-agent.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/city-pro-agent.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/city-pro-agent.mp4">Watch the video: The agent: tasks, report and pay screen</a>
+            </video>
+            <figcaption>The agent: tasks, report and pay screen &middot; 25&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/city-pro-agent-2.webp" target="_blank" rel="noopener"><img src="assets/demos/city-pro-agent-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="The job of the day with its three tasks"></a><a href="assets/demos/city-pro-agent-3.webp" target="_blank" rel="noopener"><img src="assets/demos/city-pro-agent-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="The pay screen showing the job as validated"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <p>Clients ask for a quote, sign it and follow the job on their phone. Field agents tick off the tasks and send a report.</p>
+          <dl>
+            <div><dt>My part</dt><dd>The phone app and the server: almost every commit in the history.</dd></div>
+            <div><dt>Sample data</dt><dd>The people, the address, the quote, the job and the amounts. On the follow-up and report screens, the map, the times and the payment step are fixed examples.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, FastAPI, SQLite, PostgreSQL</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-booster-week">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/booster-week-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:36</span></span>
+            <h3>Booster Week</h3>
+            <span class="demo-hook">Lessons, quizzes and a certificate</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/booster-week.webp" aria-label="A student finishes a programme">
+              <source src="assets/demos/booster-week.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/booster-week.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/booster-week.mp4">Watch the video: A student finishes a programme</a>
+            </video>
+            <figcaption>A student finishes a programme &middot; 36&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/booster-week-1.webp" target="_blank" rel="noopener"><img src="assets/demos/booster-week-1-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The video lesson of the last step"></a><a href="assets/demos/booster-week-2.webp" target="_blank" rel="noopener"><img src="assets/demos/booster-week-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="A quiz question with the chosen answer"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <p>A training platform. A student follows a paid programme, watches the lesson, passes the quiz and gets a certificate with their name.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code of the web app and the server.</dd></div>
+            <div><dt>Sample data</dt><dd>The student, the programmes, the lesson video, the quiz questions and the prices.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, Django REST Framework, PostgreSQL</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-caf">
+          <summary>
+            <span class="demo-cover"><img src="assets/demos/caf-tile.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:42</span></span>
+            <h3>CAF</h3>
+            <span class="demo-hook">Shop payments, collected by field agents</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig">
+            <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/demos/caf.webp" aria-label="An agent records a payment and the dashboard moves">
+              <source src="assets/demos/caf.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/caf.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/caf.mp4">Watch the video: An agent records a payment and the dashboard moves</a>
+            </video>
+            <figcaption>An agent records a payment and the dashboard moves &middot; 42&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/caf-2.webp" target="_blank" rel="noopener"><img src="assets/demos/caf-2-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The receipt for a mobile money collection"></a><a href="assets/demos/caf-3.webp" target="_blank" rel="noopener"><img src="assets/demos/caf-3-s.webp" width="400" height="250" loading="lazy" decoding="async" alt="The dashboard after the new collection, with higher totals"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB</div>
+          <p>Field agents in Côte d&rsquo;Ivoire record what shopkeepers pay them. An administrator follows the totals on a dashboard.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code of the web app: every commit in its repository.</dd></div>
+            <div><dt>Sample data</dt><dd>The people, shops, phone numbers and amounts. The server is replaced by invented answers for the video.</dd></div>
+            <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Zustand, Tailwind CSS, Recharts</dd></div>
           </dl>
         </div>
           </div>
@@ -1687,35 +1938,6 @@
             <div><dt>Sample data</dt><dd>The cars, the owners and the bookings. No payment is taken.</dd></div>
             <div><dt>Built with</dt><dd>Flutter, Riverpod</dd></div>
             <div><dt>Photos</dt><dd>Alexander Migl, Alexander-93 and Dinkun Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, number plates blurred. Others are public domain or CC0. All from Wikimedia Commons.</dd></div>
-          </dl>
-        </div>
-          </div>
-        </details>
-        <details class="demo" name="demo" id="demo-house-manager">
-          <summary>
-            <span class="demo-cover demo-cover-phone"><img src="assets/demos/house-manager-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:37</span></span>
-            <h3>House Manager</h3>
-            <span class="demo-hook">From new tenant to paid rent</span>
-            <span class="demo-close">Close</span>
-          </summary>
-          <div class="demo-body">
-        <div class="demo-media">
-          <figure class="demo-fig demo-video-phone">
-            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/house-manager.webp" aria-label="From tenant to paid rent, filmed in a browser">
-              <source src="assets/demos/house-manager.mp4" type="video/mp4">
-              <track kind="captions" src="assets/demos/house-manager.vtt" srclang="en" label="English" default>
-              <a href="assets/demos/house-manager.mp4">Watch the video: From tenant to paid rent, filmed in a browser</a>
-            </video>
-            <figcaption>From tenant to paid rent, filmed in a browser &middot; 37&nbsp;s</figcaption>
-          </figure>
-        </div>
-        <div class="demo-text">
-          <div class="demo-kind">Video · JB WEB · prototype</div>
-          <p>A landlord finds a tenant, opens the rent bill and marks it as paid.</p>
-          <dl>
-            <div><dt>My part</dt><dd>All the code.</dd></div>
-            <div><dt>Sample data</dt><dd>The tenants, the homes and the amounts. The paid mark changes the screen but is not saved yet.</dd></div>
-            <div><dt>Built with</dt><dd>Flutter, Riverpod, SQLite</dd></div>
           </dl>
         </div>
           </div>
@@ -1808,7 +2030,247 @@
         </div>
           </div>
         </details>
+        <details class="demo" name="demo" id="demo-agriconnect">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/agriconnect-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:36</span></span>
+            <h3>AgriConnect Sénégal</h3>
+            <span class="demo-hook">Farmers selling straight to buyers</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/agriconnect.webp" aria-label="Buying as a customer, filmed in a browser">
+              <source src="assets/demos/agriconnect.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/agriconnect.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/agriconnect.mp4">Watch the video: Buying as a customer, filmed in a browser</a>
+            </video>
+            <figcaption>Buying as a customer, filmed in a browser &middot; 36&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB · prototype</div>
+          <p>Farmers sell straight to buyers. You browse nearby farms, fill a cart and check out with mobile money.</p>
+          <dl>
+            <div><dt>My part</dt><dd>The phone app.</dd></div>
+            <div><dt>Sample data</dt><dd>The products, the farms and the prices are built into the app. No order is sent and no payment is taken.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter</dd></div>
+            <div><dt>Photos</dt><dd>From Unsplash.</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-house-manager">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/house-manager-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:37</span></span>
+            <h3>House Manager</h3>
+            <span class="demo-hook">From new tenant to paid rent</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/house-manager.webp" aria-label="From tenant to paid rent, filmed in a browser">
+              <source src="assets/demos/house-manager.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/house-manager.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/house-manager.mp4">Watch the video: From tenant to paid rent, filmed in a browser</a>
+            </video>
+            <figcaption>From tenant to paid rent, filmed in a browser &middot; 37&nbsp;s</figcaption>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · JB WEB · prototype</div>
+          <p>A landlord finds a tenant, opens the rent bill and marks it as paid.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>The tenants, the homes and the amounts. The paid mark changes the screen but is not saved yet.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod, SQLite</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-jopay">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/jopay-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:26</span></span>
+            <h3>JoPay</h3>
+            <span class="demo-hook">Scan a QR code and pay a shop</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/jopay.webp" aria-label="Scan and pay a shop">
+              <source src="assets/demos/jopay.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/jopay.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/jopay.mp4">Watch the video: Scan and pay a shop</a>
+            </video>
+            <figcaption>Scan and pay a shop &middot; 26&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/jopay-2.webp" target="_blank" rel="noopener"><img src="assets/demos/jopay-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Merchant payment with amount, fee and total"></a><a href="assets/demos/jopay-3.webp" target="_blank" rel="noopener"><img src="assets/demos/jopay-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Payment success screen with a reference"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · prototype</div>
+          <p>A mobile wallet prototype. A customer scans a shop QR code, enters an amount, sees the fee and pays.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>Sample data with no server. The accounts, shop, phone numbers, balance and payment are invented. The camera picture is simulated.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod, go_router, mobile_scanner, qr_flutter</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-troktout">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/troktout-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:30</span></span>
+            <h3>Troktout</h3>
+            <span class="demo-hook">Buy and sell second-hand items</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/troktout.webp" aria-label="Message a seller and buy an item">
+              <source src="assets/demos/troktout.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/troktout.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/troktout.mp4">Watch the video: Message a seller and buy an item</a>
+            </video>
+            <figcaption>Message a seller and buy an item &middot; 30&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/troktout-2.webp" target="_blank" rel="noopener"><img src="assets/demos/troktout-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Item page for a smartphone with contact and buy buttons"></a><a href="assets/demos/troktout-3.webp" target="_blank" rel="noopener"><img src="assets/demos/troktout-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Payment success message"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · prototype</div>
+          <p>A marketplace prototype. A buyer opens an item, writes to the seller and pays by mobile money.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>Sample data with no server. Items, sellers, messages and payment are invented. Photos are free stock pictures.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod, go_router</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-tripoli">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/tripoli-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:26</span></span>
+            <h3>Tripoli</h3>
+            <span class="demo-hook">Reserve surplus food at a lower price</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/tripoli.webp" aria-label="Reserve a surprise basket">
+              <source src="assets/demos/tripoli.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/tripoli.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/tripoli.mp4">Watch the video: Reserve a surprise basket</a>
+            </video>
+            <figcaption>Reserve a surprise basket &middot; 26&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/tripoli-2.webp" target="_blank" rel="noopener"><img src="assets/demos/tripoli-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Offer page with price, saving and pickup time"></a><a href="assets/demos/tripoli-3.webp" target="_blank" rel="noopener"><img src="assets/demos/tripoli-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Order confirmation with a pickup code"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · prototype</div>
+          <p>A food rescue prototype. A user picks a surprise basket, pays and gets a pickup code.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>Sample data with no server. Places, offers, prices and payment are invented. Photos are free stock pictures.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod, go_router</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-chap-livraison">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/chap-livraison-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:33</span></span>
+            <h3>Chap Livraison</h3>
+            <span class="demo-hook">Send a parcel between two towns</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/chap-livraison.webp" aria-label="Order a delivery and pay">
+              <source src="assets/demos/chap-livraison.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/chap-livraison.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/chap-livraison.mp4">Watch the video: Order a delivery and pay</a>
+            </video>
+            <figcaption>Order a delivery and pay &middot; 33&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/chap-livraison-2.webp" target="_blank" rel="noopener"><img src="assets/demos/chap-livraison-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Parcel details with estimated price"></a><a href="assets/demos/chap-livraison-3.webp" target="_blank" rel="noopener"><img src="assets/demos/chap-livraison-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Payment success message"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · prototype</div>
+          <p>A delivery prototype. A client describes a parcel, picks a rider and pays by mobile money.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>Sample data with no server. The client, riders, addresses, phone numbers, price and payment are invented.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Provider</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-bed-and-travels">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/bed-and-travels-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:25</span></span>
+            <h3>Bed &amp; Travels</h3>
+            <span class="demo-hook">Book a table while you travel</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/bed-and-travels.webp" aria-label="Book a restaurant table">
+              <source src="assets/demos/bed-and-travels.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/bed-and-travels.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/bed-and-travels.mp4">Watch the video: Book a restaurant table</a>
+            </video>
+            <figcaption>Book a restaurant table &middot; 25&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/bed-and-travels-2.webp" target="_blank" rel="noopener"><img src="assets/demos/bed-and-travels-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Popular hotels and restaurants with photos"></a><a href="assets/demos/bed-and-travels-3.webp" target="_blank" rel="noopener"><img src="assets/demos/bed-and-travels-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Table booking confirmed message"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · prototype</div>
+          <p>A travel prototype for hotels, restaurants and sites. A visitor opens a restaurant and books a table.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>Sample data with no server. Hotels, restaurants, ratings, prices and the booking are invented. Photos are free stock pictures.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod, go_router, table_calendar</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
+        <details class="demo" name="demo" id="demo-ivoir-topographie">
+          <summary>
+            <span class="demo-cover demo-cover-phone"><img src="assets/demos/ivoir-topographie-tile.webp" width="320" height="400" loading="lazy" decoding="async" alt=""><span class="demo-time" aria-hidden="true">0:26</span></span>
+            <h3>Ivoir Topographie</h3>
+            <span class="demo-hook">Check a plot of land before buying</span>
+            <span class="demo-close">Close</span>
+          </summary>
+          <div class="demo-body">
+        <div class="demo-media">
+          <figure class="demo-fig demo-video-phone">
+            <video controls playsinline muted preload="none" width="540" height="1168" poster="assets/demos/ivoir-topographie.webp" aria-label="Find a plot and read its details">
+              <source src="assets/demos/ivoir-topographie.mp4" type="video/mp4">
+              <track kind="captions" src="assets/demos/ivoir-topographie.vtt" srclang="en" label="English" default>
+              <a href="assets/demos/ivoir-topographie.mp4">Watch the video: Find a plot and read its details</a>
+            </video>
+            <figcaption>Find a plot and read its details &middot; 26&nbsp;s</figcaption>
+            <div class="demo-stills"><a href="assets/demos/ivoir-topographie-2.webp" target="_blank" rel="noopener"><img src="assets/demos/ivoir-topographie-2-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Drawn city map with a selected plot"></a><a href="assets/demos/ivoir-topographie-3.webp" target="_blank" rel="noopener"><img src="assets/demos/ivoir-topographie-3-s.webp" width="185" height="400" loading="lazy" decoding="async" alt="Plot documents and verification steps"></a></div>
+          </figure>
+        </div>
+        <div class="demo-text">
+          <div class="demo-kind">Video · prototype</div>
+          <p>A land listing prototype. A buyer picks a plot on a drawn map and reads its topographic data, documents and checks.</p>
+          <dl>
+            <div><dt>My part</dt><dd>All the code.</dd></div>
+            <div><dt>Sample data</dt><dd>Sample data with no server. Plots, prices, coordinates, documents and checks are invented. The map is a drawing, not a real map.</dd></div>
+            <div><dt>Built with</dt><dd>Flutter, Riverpod, go_router</dd></div>
+          </dl>
+        </div>
+          </div>
+        </details>
       </div>
+      <button class="btn demo-more" type="button" hidden>Show all 25 projects</button>
       <!-- demos:end -->
     </div>
   </section>
@@ -3393,10 +3855,30 @@
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
     var saveData = navigator.connection && navigator.connection.saveData;
+    var wall = document.querySelector('#demos .demo-wall');
+    var more = document.querySelector('#demos .demo-more');
+    function showAll(all){
+      if (!more) return;
+      wall.classList.toggle('demo-wall-short', !all);
+      more.hidden = false;
+      more.setAttribute('aria-expanded', String(all));
+      more.textContent = all ? 'Show fewer' : more.dataset.all;
+    }
+    if (more){
+      more.dataset.all = more.textContent;
+      showAll(false);
+      more.addEventListener('click', function(){
+        var all = more.getAttribute('aria-expanded') !== 'true';
+        var firstHidden = wall.querySelector('.demo:nth-child(12) > summary');
+        showAll(all);
+        if (all) firstHidden.focus({ preventScroll:true });
+        else { tiles.forEach(function(d){ if (!d.offsetParent) d.open = false; }); more.scrollIntoView({ block:'center' }); }
+      });
+    }
     function start(v){ var p = v.play(); if (p) p.catch(function(){}); }
     function openFromAddress(){
       var d = /^#demo-[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
-      if (d) d.open = true;
+      if (d){ if (!d.offsetParent) showAll(true); d.open = true; }
     }
     tiles.forEach(function(d){
       var video = d.querySelector('video'), cover = d.querySelector('.demo-cover'), summary = d.querySelector('summary');

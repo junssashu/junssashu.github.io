@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.002 --> 00:00:04.580
+The agent opens the job of the day
+
+00:00:04.630 --> 00:00:06.384
+A timer runs while the agent works
+
+00:00:06.434 --> 00:00:11.788
+Each finished task is ticked
+
+00:00:11.838 --> 00:00:21.311
+The agent ends the job and writes a short report
+
+00:00:21.361 --> 00:00:24.949
+Once the office approves it, the job shows as validated in the pay screen
+
